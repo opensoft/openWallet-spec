@@ -1,0 +1,38 @@
+## Context
+
+openWallet specifies wallet authority, holder identity and custody, and proofs for delegated actions. Passkeys add a WebAuthn authentication capability. The passkey provider will protect per-site authentication keys and preserve a clear boundary between website sign-in and authority delegation. A linked vault client can present the integrated experience while openWallet owns passkey custody.
+
+## Related WebAuthn work
+
+The [WebAuthn possession proof draft](https://github.com/opensoft/openWallet-spec/pull/11) concerns verification of a wallet-bound proof in a relying domain. This change concerns provider-side key custody and standard relying-party sign-in ceremonies. Provider sync eligibility applies to passkey authentication in this capability. Enrollment in any wallet proof profile follows that profile's own binding and custody rules.
+
+## Goals
+
+- Let a holder enroll and use a passkey through supported platform authenticator integrations.
+- Protect passkey private keys and require the holder's verification or other WebAuthn interaction required for each eligible operation.
+- Let authorized consumers show a linked passkey, invoke the native flow, and observe its status through a neutral, versioned contract.
+- Support holder-controlled recovery, sync, sharing, and transfer on supported platforms as required by the integrated parity target.
+
+## Decisions
+
+1. **Use the platform's authenticator integration.** Route registration and assertion through supported operating-system or browser provider interfaces. Bind key selection and signing to the verified relying-party ID, origin, challenge, and user account. Require user verification as specified by the relying party and openWallet policy. The relying party receives the WebAuthn registration or assertion response, and openWallet retains custody of the private key.
+2. **Keep passkeys under holder control.** Make device-bound storage the first support profile and use protected key storage available on the platform. Generate a distinct credential for each registration. Use purpose-specific keys and policy for WebAuthn, and test that delegation keys, grants, and agent proofs cannot authorize passkey signing.
+3. **Specify sync and transfer as explicit custody policies.** Eligible synced keys travel in end-to-end encrypted form. Only authorized enrolled devices or the holder-controlled recovery process can unwrap them. Support authenticated provider-to-provider transfer and policy-authorized sharing for eligible credentials, with scope and user confirmation. Device-bound items use independent relying-party enrollment on another device. Track supported standards and platform implementations in a compatibility matrix, including the FIDO Credential Exchange interfaces where available.
+4. **Share an opaque reference contract.** The versioned link carries provider identity, contract version, opaque credential reference, and permitted display and relying-party metadata. Prove the caller and signed-in account independently of the reference, bind the request to the intended relying party, and return bounded statuses for cancellation, unavailability, mismatch, unsupported version, and completed handoff. The consumer uses the link to request a ceremony. The native platform mediates account selection and any user verification.
+5. **Provide explicit lifecycle status.** Support account and device enrollment, listing, naming, recovery, unlinking, deletion, and recipient or device removal consistent with custody policy. Distinguish removal from an app's display, deletion or revocation within openWallet, and deregistration at the relying party. Expose the relevant relying-party action and the observed status. Record only authorized operational metadata in logs and diagnostics.
+
+### References
+
+- [WebAuthn](https://www.w3.org/TR/webauthn-3/) for platform and relying-party boundaries.
+- [FIDO Credential Exchange](https://fidoalliance.org/specifications-credential-exchange-specifications/) for interoperable credential transfer.
+- [1Password passkey workflows](https://support.1password.com/save-use-passkeys/) for the integrated product's passkey experience baseline.
+
+## Risks / Trade-offs
+
+- Native provider capabilities vary by operating system, browser, and enterprise policy. [Mitigation] Qualify each advertised combination and give users an explicit unsupported state.
+- Sync and recovery expand the authorized device boundary. [Mitigation] Release them with separately reviewed key enrollment, device removal, and account recovery tests.
+- An opaque link can be copied between accounts or apps. [Mitigation] Reject requests that fail provider, caller, tenant, account, or relying-party validation and test the boundary with two accounts.
+
+## Migration Plan
+
+Release the optional device-bound provider and reference contract after standalone conformance testing. Integrate a consumer using the released assembly contract and verify platform and outage behavior. Qualify sync, sharing, transfer, and recovery on each supported provider before enabling them. Roll back a failing integration by disabling its handoff and use the documented openWallet and relying-party lifecycle controls for registered credentials.
