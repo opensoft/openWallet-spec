@@ -106,6 +106,26 @@ or recreate a removed local copy.
 Native enrollment and key delivery, live third-party interoperability,
 and relying-party retirement of copies remain open.
 
+### Local passkey retirement and replacement
+
+The reference checks the exact wallet tenant, account, relying-party ID, origin,
+user handle, and credential ID before requesting holder approval. It retires the
+local copy and records a digest in the same database transaction. Assertion and
+new exports through that entry fail. An already-issued sync, exchange, or recovery
+packet cannot restore that copy into the same database.
+
+Replacement requires a distinct credential registered to the same site account.
+The trusted adapter confirms that an assertion from the new credential was
+accepted by the site before the wallet retires the old one. The wallet checks
+both entries again before committing. The holder then removes the old
+registration in the site's security settings and confirms the intended
+registration remains.
+
+The fixture verifies removal, replay refusal, and a replacement assertion
+against the new public key. Native inventory, selection, and deregistration
+guidance, plus live site and multi-copy qualification, remain open.
+[Reference implementation and checks](https://github.com/opensoft/openWallet-code/pull/13)
+
 ### References
 
 - [WebAuthn](https://www.w3.org/TR/webauthn-3/) for platform and relying-party boundaries.
