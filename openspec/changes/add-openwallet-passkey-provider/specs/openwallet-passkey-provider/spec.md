@@ -43,6 +43,12 @@ openWallet SHALL implement end-to-end encrypted sync and recovery for supported 
 - **THEN** openWallet SHALL authorize the enrolled device to recover the encrypted credential under the holder's key policy
 - **AND** the storage and sync services SHALL receive only encrypted private-key material
 
+#### Scenario: Refuse sync outside the enrolled scope
+
+- **WHEN** a caller attempts to sync a device-bound credential or uses an unapproved device, wallet account, or relying-party context
+- **THEN** openWallet SHALL refuse to package or import the credential and preserve the existing entry
+- **AND** backup eligibility SHALL be fixed at registration and authenticated with stored credential state
+
 #### Scenario: Transfer a credential to an approved provider
 
 - **WHEN** the holder verifies and approves an eligible credential transfer to a supported destination

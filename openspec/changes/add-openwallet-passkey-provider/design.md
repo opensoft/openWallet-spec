@@ -46,6 +46,35 @@ storage key. Supported native provider interfaces, actual user verification,
 hardware-backed storage, and live relying-party qualification remain open.
 [Reference implementation and fixtures](https://github.com/opensoft/openWallet-code/pull/10)
 
+### Enrolled-device sync reference
+
+Device-bound registration is the default. The holder can approve a sync-eligible
+registration for an account with an explicit outgoing device pairing.
+Eligibility is authenticated with the wrapped local key and fixed at
+registration. The wallet rejects sync packaging for device-bound credentials.
+Local assertion remains available without a pairing.
+
+The trusted adapter provisions distinct local storage keys and a separate
+256-bit channel key to two enrolled wallet devices. A channel is directed and
+binds the device pair to one tenant and account. Each device verifies the
+holder before a transfer operation. Encryption binds the credential to both
+devices, the tenant and account, credential ID, user handle, origin, and
+relying-party ID. The recipient rewraps the key locally. An import cannot
+overwrite a local credential.
+
+The source leaves its backed-up flag clear without a receipt. The recipient
+sets it after authenticated import. Native enrollment, network transport and
+acknowledgment, key recovery, and removal of devices with local copies remain
+open.
+
+The fixture enrolls two wallet devices for one tenant and account and gives
+each device its own storage key. With holder approval simulated at both ends,
+the receiving wallet imports an encrypted eligible credential and produces an
+assertion accepted against the original relying-party public key. The fixture
+checks backup flags, refuses device-bound sync even after metadata tampering,
+and rejects wrong scope, missing approval, ciphertext modification, and
+replayed imports. [Implementation and checks](https://github.com/opensoft/openWallet-code/pull/11)
+
 ### References
 
 - [WebAuthn](https://www.w3.org/TR/webauthn-3/) for platform and relying-party boundaries.
