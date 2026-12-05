@@ -21,6 +21,31 @@ The [WebAuthn possession proof draft](https://github.com/opensoft/openWallet-spe
 4. **Share an opaque reference contract.** The versioned link carries provider identity, contract version, opaque credential reference, and permitted display and relying-party metadata. Prove the caller and signed-in account independently of the reference, bind the request to the intended relying party, and return bounded statuses for cancellation, unavailability, mismatch, unsupported version, and completed handoff. The consumer uses the link to request a ceremony. The native platform mediates account selection and any user verification.
 5. **Provide explicit lifecycle status.** Support account and device enrollment, listing, naming, recovery, unlinking, deletion, and recipient or device removal consistent with custody policy. Distinguish removal from an app's display, deletion or revocation within openWallet, and deregistration at the relying party. Expose the relevant relying-party action and the observed status. Record only authorized operational metadata in logs and diagnostics.
 
+### Local ES256 reference
+
+The first development slice uses a wallet-local Python reference behind a
+trusted in-process adapter. It accepts one exact HTTPS origin and hostname for
+the relying-party ID, a 32-byte challenge, and the original top-level client
+data bytes. The adapter independently establishes the wallet tenant and account,
+verifies the browser context, and confirms both holder presence and local user
+verification for the exact operation and selected credential. The fixture
+supplies that decision. A native platform adapter still needs qualification.
+
+Registration creates a distinct P-256 key and exposes its public COSE key in a
+WebAuthn `none` attestation. Assertion uses the selected credential and signs
+the relying-party data and client-data digest. The wallet stores AES-GCM
+ciphertext bound to the tenant, account, relying party, origin, user handle, and
+credential ID. The adapter must keep the storage key and database in protected
+local storage. The reference has no remote transport or generic signing
+operation. The relying party must enforce challenge freshness and single use.
+
+Tests verify the assertion with the registered public key after reopening the
+wallet, then exercise denied user verification, origin and challenge mismatch,
+account and tenant isolation, and encrypted database copies under a different
+storage key. Supported native provider interfaces, actual user verification,
+hardware-backed storage, and live relying-party qualification remain open.
+[Reference implementation and fixtures](https://github.com/opensoft/openWallet-code/pull/10)
+
 ### References
 
 - [WebAuthn](https://www.w3.org/TR/webauthn-3/) for platform and relying-party boundaries.
