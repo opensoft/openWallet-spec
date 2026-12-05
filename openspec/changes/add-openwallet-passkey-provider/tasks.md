@@ -14,8 +14,8 @@
 ## 3. Qualify sync, sharing, and transfer
 
 - [ ] 3.1 Implement end-to-end encrypted sync and holder-controlled recovery for eligible keys. Verify that the storage-side account sees encrypted material and authorized devices can recover it. The [enrolled-device reference](design.md#enrolled-device-sync-reference) covers approved paired custody and second-device assertion.
-- [ ] 3.2 Implement approved sharing and provider-to-provider transfer. Verify authorized and denied recipients, user confirmation, and handling of ineligible keys.
-- [ ] 3.3 Test partial transfers and retries, device loss, and device or recipient removal against the supported platform matrix.
+- [ ] 3.2 Implement approved sharing and provider-to-provider transfer. Verify authorized and denied recipients, user confirmation, and handling of ineligible keys. See the [approved exchange reference](design.md#approved-exchange-and-recovery-reference) for the local profile.
+- [ ] 3.3 Test partial transfers and retries, device loss, and device or recipient removal against the supported platform matrix. The [local reference](design.md#approved-exchange-and-recovery-reference) covers identical retry, refusal after removal, and source loss.
 
 ## 4. Verify integration and release
 
