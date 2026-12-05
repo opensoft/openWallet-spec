@@ -75,6 +75,37 @@ checks backup flags, refuses device-bound sync even after metadata tampering,
 and rejects wrong scope, missing approval, ciphertext modification, and
 replayed imports. [Implementation and checks](https://github.com/opensoft/openWallet-code/pull/11)
 
+### Approved exchange and recovery reference
+
+The local reference authorizes one sharing, transfer, or recovery operation for
+one sync-eligible credential and two exact wallet endpoints. The trusted
+adapter provisions an exchange key independently of either wallet's local
+storage key. Both endpoints verify and ask the local holder to approve the
+exact operation. The ciphertext is bound to the source and recipient,
+tenant and accounts, operation, relying-party ID, exact origin, user handle,
+credential ID, and registered public-key fingerprint. The destination
+verifies the public key and rewraps the private key under its own storage key.
+
+Sharing creates a separate recipient copy for the same relying-party
+registration. Transfer between reference provider instances leaves the source
+copy available. Recovery requires a package and a protected preauthorized
+replacement configuration prepared before source loss. Successful import and
+its receipt commit together. The receipt makes identical import retries
+safe and prevents using the original grant to recreate a removed copy.
+
+The fixture authorizes a same-tenant recipient, a different reference
+provider instance for the same holder, and a preauthorized replacement.
+Each recipient imports the encrypted credential and produces a valid
+WebAuthn assertion against the original registered public key. Recovery
+works after the source wallet is removed. The tests refuse device-bound
+credentials, missing approval, substituted scope, and tampered data. An
+identical retry reports the existing import. A consumed grant cannot overwrite
+or recreate a removed local copy.
+[Implementation and checks](https://github.com/opensoft/openWallet-code/pull/12)
+
+Native enrollment and key delivery, live third-party interoperability,
+and relying-party retirement of copies remain open.
+
 ### References
 
 - [WebAuthn](https://www.w3.org/TR/webauthn-3/) for platform and relying-party boundaries.

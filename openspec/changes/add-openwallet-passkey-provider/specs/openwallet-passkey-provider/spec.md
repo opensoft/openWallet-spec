@@ -54,6 +54,18 @@ openWallet SHALL implement end-to-end encrypted sync and recovery for supported 
 - **WHEN** the holder verifies and approves an eligible credential transfer to a supported destination
 - **THEN** openWallet SHALL complete a protected exchange, show the transfer result for each credential, and preserve a retryable outcome for any failure
 
+#### Scenario: Share or recover with an approved endpoint
+
+- **WHEN** an authorized holder approves an eligible credential for a designated recipient or preauthorized recovery endpoint
+- **THEN** openWallet SHALL protect the key for that endpoint and the exact relying-party registration
+- **AND** the destination SHALL verify the admitted context and retain the imported key inside authorized wallet custody
+
+#### Scenario: Retry an exchange or retire its received copy
+
+- **WHEN** an authenticated exchange packet is submitted again after a committed import
+- **THEN** openWallet SHALL preserve the existing entry and return a bounded retry result
+- **AND** it SHALL refuse an overwrite or a replay that would recreate a removed copy
+
 ### Requirement: Passkey lifecycle and recovery evidence
 
 openWallet SHALL provide supported passkey inventory, selection, naming, device enrollment, recovery, and removal controls. It SHALL report wallet status and observed relying-party registration status independently and scope its audit records to authorized operational metadata.
