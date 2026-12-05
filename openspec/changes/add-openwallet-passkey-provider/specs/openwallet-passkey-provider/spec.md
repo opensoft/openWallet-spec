@@ -74,3 +74,10 @@ openWallet SHALL provide supported passkey inventory, selection, naming, device 
 
 - **WHEN** the holder deletes a passkey from openWallet custody
 - **THEN** openWallet SHALL prevent subsequent use through that managed entry and surface the relying party's deregistration action where needed
+- **AND** a previously issued sync or exchange packet SHALL be unable to recreate that credential in the same wallet after deletion
+
+#### Scenario: Replace a passkey after a verified site sign-in
+
+- **WHEN** the holder approves replacement and the site has accepted a distinct, active credential for the same wallet and relying-party account
+- **THEN** openWallet SHALL retire the old local entry and identify the old registration for site deregistration
+- **AND** if the replacement cannot be verified or either entry is unavailable when the update commits, openWallet SHALL preserve any remaining credential

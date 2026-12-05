@@ -8,7 +8,7 @@
 
 - [ ] 2.1 Implement device-bound WebAuthn registration and assertion in the first supported native integration. Verify a test site accepts both. The [local reference](design.md#local-es256-reference) covers the synthetic ceremony and wallet storage profile.
 - [ ] 2.2 Test relying-party, origin, challenge, account, tenant, and user verification enforcement. Verify that delegation keys, workload grants, and generic signing cannot invoke passkey signing.
-- [ ] 2.3 Implement credential inventory, selection, removal, and relying-party deregistration guidance. Test that a removed wallet credential cannot sign through its former entry.
+- [ ] 2.3 Implement credential inventory, selection, removal, and relying-party deregistration guidance. Test that a removed wallet credential cannot sign through its former entry. See [W05 local retirement evidence](design.md#local-passkey-retirement-and-replacement).
 - [ ] 2.4 Test device-loss recovery through an independent enrollment and verify the behavior for a nontransferable passkey.
 
 ## 3. Qualify sync, sharing, and transfer
