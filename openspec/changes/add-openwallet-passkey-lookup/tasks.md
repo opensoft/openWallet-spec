@@ -17,3 +17,9 @@
 
 [Wallet reference and fixtures](https://github.com/opensoft/openWallet-code/pull/14)
 Provider release publication remains open.
+
+### Portable lookup fixture candidate
+
+[Lookup v1 conformance vectors](../../../contracts/openwallet-passkey-lookup/passkey-lookup-v1.fixtures.json) were replayed offline against [the openWallet provider](https://github.com/opensoft/openWallet-code/blob/dc080049e2e87ec02704b7eb97403987ad049ffa/openwallet_runtime/passkey_lookup.py) and [the openPass response validator](https://github.com/opensoft/openPass-code/blob/df02a5413f2775086df326f8e6c02e07506fb71e/src/human-vault/wallet-lookup.ts). The provider passed 16 scenarios, including distinct retirement and replacement cases. The consumer passed 26 response vectors and separate unsupported-capability and no-provider checks. The exact 14,661 Git blob bytes used in both replays have SHA-256 `72bd07fe3ea80e9d2bff02713fdf0c977b8e8fe5fdf687928ddfbabf95a7368f`.
+
+Task 3.1 remains open for an assembly release that pins the fixture and provider, followed by openPass verification against that release.
