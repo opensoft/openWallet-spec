@@ -1,0 +1,48 @@
+{
+  "fixtureVersion": 1,
+  "referenceVersion": "openpass-wallet-preview-1",
+  "referenceVectors": [
+    {"id":"canonical-reference","reference":{"provider":"openWallet","version":"openpass-wallet-preview-1","credentialRef":"AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA","origin":"https://login.example.test"},"schemaAccepts":true,"consumerAccepts":true},
+    {"id":"canonical-explicit-port","reference":{"provider":"openWallet","version":"openpass-wallet-preview-1","credentialRef":"AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA","origin":"https://login.example.test:9443"},"schemaAccepts":true,"consumerAccepts":true},
+    {"id":"canonical-ipv6-origin","reference":{"provider":"openWallet","version":"openpass-wallet-preview-1","credentialRef":"AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA","origin":"https://[::1]:8443"},"schemaAccepts":true,"consumerAccepts":true},
+    {"id":"wrong-provider","reference":{"provider":"unknown","version":"openpass-wallet-preview-1","credentialRef":"AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA","origin":"https://login.example.test"},"schemaAccepts":false,"consumerAccepts":false},
+    {"id":"unsupported-version","reference":{"provider":"openWallet","version":"openpass-wallet-preview-2","credentialRef":"AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA","origin":"https://login.example.test"},"schemaAccepts":false,"consumerAccepts":false},
+    {"id":"noncanonical-handle","reference":{"provider":"openWallet","version":"openpass-wallet-preview-1","credentialRef":"AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAB","origin":"https://login.example.test"},"schemaAccepts":false,"consumerAccepts":false},
+    {"id":"short-handle","reference":{"provider":"openWallet","version":"openpass-wallet-preview-1","credentialRef":"AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA","origin":"https://login.example.test"},"schemaAccepts":false,"consumerAccepts":false},
+    {"id":"http-origin","reference":{"provider":"openWallet","version":"openpass-wallet-preview-1","credentialRef":"AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA","origin":"http://login.example.test"},"schemaAccepts":false,"consumerAccepts":false},
+    {"id":"origin-with-credentials","reference":{"provider":"openWallet","version":"openpass-wallet-preview-1","credentialRef":"AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA","origin":"https://person@login.example.test"},"schemaAccepts":false,"consumerAccepts":false},
+    {"id":"origin-with-path","reference":{"provider":"openWallet","version":"openpass-wallet-preview-1","credentialRef":"AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA","origin":"https://login.example.test/sign-in"},"schemaAccepts":false,"consumerAccepts":false},
+    {"id":"origin-with-query","reference":{"provider":"openWallet","version":"openpass-wallet-preview-1","credentialRef":"AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA","origin":"https://login.example.test?fixture=1"},"schemaAccepts":false,"consumerAccepts":false},
+    {"id":"origin-with-fragment","reference":{"provider":"openWallet","version":"openpass-wallet-preview-1","credentialRef":"AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA","origin":"https://login.example.test#entry"},"schemaAccepts":false,"consumerAccepts":false},
+    {"id":"origin-with-trailing-newline","reference":{"provider":"openWallet","version":"openpass-wallet-preview-1","credentialRef":"AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA","origin":"https://login.example.test\n"},"schemaAccepts":false,"consumerAccepts":false},
+    {"id":"origin-with-default-port","reference":{"provider":"openWallet","version":"openpass-wallet-preview-1","credentialRef":"AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA","origin":"https://login.example.test:443"},"schemaAccepts":true,"consumerAccepts":false},
+    {"id":"origin-with-mixed-case","reference":{"provider":"openWallet","version":"openpass-wallet-preview-1","credentialRef":"AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA","origin":"https://LOGIN.EXAMPLE.TEST"},"schemaAccepts":true,"consumerAccepts":false},
+    {"id":"missing-reference","reference":{"provider":"openWallet","version":"openpass-wallet-preview-1","origin":"https://login.example.test"},"schemaAccepts":false,"consumerAccepts":false},
+    {"id":"unexpected-identity-field","reference":{"provider":"openWallet","version":"openpass-wallet-preview-1","credentialRef":"AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA","origin":"https://login.example.test","account":"fixture-account"},"schemaAccepts":false,"consumerAccepts":false},
+    {"id":"unexpected-private-material","reference":{"provider":"openWallet","version":"openpass-wallet-preview-1","credentialRef":"AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA","origin":"https://login.example.test","privateKey":"synthetic-forbidden-field"},"schemaAccepts":false,"consumerAccepts":false}
+  ],
+  "outcomeVectors": [
+    {"id":"explicit-link-approval","operation":"link","providerResult":"approved","expected":"approved"},
+    {"id":"authorized-handoff","operation":"use","providerResult":"handed-off","expected":"handed-off"},
+    {"id":"cancelled-handoff","operation":"use","providerResult":"cancelled","expected":"cancelled"},
+    {"id":"denied-handoff","operation":"use","providerResult":"denied","expected":"denied"},
+    {"id":"unavailable-handoff","operation":"use","providerResult":"unavailable","expected":"unavailable"},
+    {"id":"approval-is-not-use","operation":"use","providerResult":"approved","expected":"unavailable"},
+    {"id":"handoff-is-not-link-approval","operation":"link","providerResult":"handed-off","expected":"unavailable"},
+    {"id":"unrecognized-status","operation":"use","providerResult":"registered","expected":"unavailable"},
+    {"id":"refuse-provider-credential-payload","operation":"use","providerResult":{"status":"handed-off","signature":"synthetic-forbidden-field"},"expected":"unavailable"},
+    {"id":"no-provider","operation":"use","providerResult":null,"expected":"unavailable","disconnected":true}
+  ],
+  "authorizationVectors": [
+    {"id":"approved-reference","change":"none","expected":"handed-off"},
+    {"id":"caller-substitution","change":"client","expected":"denied"},
+    {"id":"enrollment-substitution","change":"enrollment","expected":"denied"},
+    {"id":"holder-substitution","change":"holder","expected":"denied"},
+    {"id":"tenant-substitution","change":"tenant","expected":"denied"},
+    {"id":"account-substitution","change":"account","expected":"denied"},
+    {"id":"site-substitution","change":"origin","expected":"denied"},
+    {"id":"reference-substitution","change":"reference","expected":"denied"},
+    {"id":"locked-wallet","change":"locked","expected":"denied"},
+    {"id":"retired-reference","change":"retired","expected":"denied"}
+  ]
+}
