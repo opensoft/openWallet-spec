@@ -22,3 +22,9 @@
 - [ ] 4.1 Test a linked openPass login item against the released contract for registration and sign-in. Verify that client and agent surfaces reject private-key material and unauthorized requests.
 - [ ] 4.2 Verify wallet disconnection and unsupported versions leave standalone openPass vault actions available.
 - [ ] 4.3 Record platform-specific conformance evidence and parity gaps through the openWallet assembly release workflow.
+
+## Handoff compatibility conformance evidence
+
+The [reference schema](../../../contracts/openwallet-passkey-handoff/reference-preview-v1.schema.json) and [portable vectors](../../../contracts/openwallet-passkey-handoff/handoff-preview-v1.fixtures.json) describe the implemented compatibility profile for tasks 1.2 and 1.3. The openPass response validator at `d553f0a5f9bae8731e294193f8d417d39a3ec796` passed 18 reference vectors and 10 outcome vectors. The openWallet development provider at `dc080049e2e87ec02704b7eb97403987ad049ffa` passed 10 authorization scenarios. The disposable relying party verified the assertion in the approved scenario. Substituting the caller, enrollment, holder, account, tenant, origin, or opaque reference denied use. A locked wallet and a retired reference also denied use. The consumer received only the bounded outcome.
+
+The fixture Git blob contains 6,669 bytes and has SHA-256 `88a5d2be861139397e1f009a873d4e6a8201772ec82a58e1a1d5b7e6ef056b31`. Release review still needs to approve the contract profile, pin the schema and fixtures through the assembly, and verify the released bytes offline.

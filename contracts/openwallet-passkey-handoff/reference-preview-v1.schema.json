@@ -1,0 +1,51 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:openwallet:passkey-handoff:reference-preview-v1",
+  "title": "openWallet passkey handoff reference compatibility profile",
+  "description": "An opaque reference used with an authenticated handoff connection. Origin canonicalization and holder authorization require semantic validation in addition to this schema.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "provider",
+    "version",
+    "credentialRef",
+    "origin"
+  ],
+  "properties": {
+    "provider": {
+      "const": "openWallet"
+    },
+    "version": {
+      "const": "openpass-wallet-preview-1"
+    },
+    "credentialRef": {
+      "type": "string",
+      "minLength": 43,
+      "maxLength": 43,
+      "pattern": "^[A-Za-z0-9_-]{42}[AEIMQUYcgkosw048]$(?![\\s\\S])"
+    },
+    "origin": {
+      "type": "string",
+      "maxLength": 500,
+      "pattern": "^https://[^/?#@\\s]+$(?![\\s\\S])"
+    }
+  },
+  "$defs": {
+    "linkOutcome": {
+      "enum": [
+        "approved",
+        "cancelled",
+        "denied",
+        "unavailable"
+      ]
+    },
+    "useOutcome": {
+      "enum": [
+        "handed-off",
+        "cancelled",
+        "denied",
+        "unavailable"
+      ]
+    }
+  }
+}
