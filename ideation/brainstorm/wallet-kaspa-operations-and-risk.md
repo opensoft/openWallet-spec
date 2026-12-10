@@ -40,7 +40,7 @@ Keys in play, kept separate so that one compromise does not grant the others' po
 | Reorganisation near the tip | A just-seen state is replaced | A confirmation depth set from measurement; refuse below it | Latency equal to the depth |
 | Operator withholds log entries | Verifiers cannot build proofs | Mirrors outside the operator; fail closed | Availability depends on at least one honest mirror |
 | Compromised mirror | Serves wrong or partial data | Proofs are self-verifying against anchored roots | Denial of service only |
-| Kaspa prunes the anchors | Anchors not retrievable from ordinary nodes | Daily Bitcoin commitment, archival node, anchors stored in the log | See the durability section of the mechanism note |
+| Kaspa prunes the anchors | Anchors not retrievable from ordinary nodes | Daily Bitcoin commitment, archival node, anchors stored in the log | See the event log and anchors note |
 | Kaspa outage or rule change | No new anchors, or anchors unreadable | Degrade to operator-only verification, never to acceptance; missed anchors are recorded and retried | Outside verifiers lose independence for the duration |
 | Public metadata | Observers infer activity from timing and volume | Batching, digests only, pseudonymous references, agent holders only | Timing of revocations is inherently visible |
 | Loss of the fee wallet or anchoring key | Anchoring stops | Key backup under custody rules; a new anchoring key is introduced by a signed log entry | A gap in anchors, visible in the log |
@@ -216,4 +216,4 @@ On quantum-capable attackers, as design reasoning and not a tested claim: the co
 
 ## Relationships
 
-[Distributed verification with Kaspa](wallet-kaspa-distributed-verification.md) defines the mechanism, stages and authority rules this note supports. [Verification references and custody](wallet-mfa-verification-references.md) supplies the custody ceilings for the keys listed here. The certifier model, the log format and the anchoring cadence are in openMFA's agent authentication note, currently on a working branch: <https://github.com/opensoft/openMFA-spec/blob/claude/kind-hopper-f7vqdm/ideation/brainstorm/openmfa-agent-authentication.md>. Adopting any of this requires an OpenSpec change in this leg.
+[Distributed verification with Kaspa](wallet-kaspa-distributed-verification.md) defines the mechanism, stages and authority rules this note supports. [Verification references and custody](wallet-mfa-verification-references.md) supplies the custody ceilings for the keys listed here. [Event log and ledger anchors](wallet-event-log-and-anchors.md) holds the log format and anchoring cadence. The certifier model is in openMFA's agent authentication note, currently on a working branch: <https://github.com/opensoft/openMFA-spec/blob/claude/kind-hopper-f7vqdm/ideation/brainstorm/openmfa-agent-authentication.md>. Adopting any of this requires an OpenSpec change in this leg.

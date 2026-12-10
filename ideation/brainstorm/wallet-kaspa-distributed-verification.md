@@ -82,7 +82,7 @@ A verifier, at exercise:
 
 What this achieves: the operator can no longer equivocate, because every verifier checks against the same public sequence of roots. What it does not achieve: availability. The log entries themselves are off the ledger, so at least one mirror outside the operator's control is needed for verification to survive the operator being offline.
 
-The log design, the Kaspa payload, the daily OpenTimestamps commitment to Bitcoin, the monthly Bitcoin checkpoint and the archival Kaspa node are specified in the openMFA agent authentication note. This stage reuses them unchanged and adds the verifier procedure above.
+The log design, the Kaspa payload, the daily OpenTimestamps commitment to Bitcoin, the monthly Bitcoin checkpoint and the archival Kaspa node are specified in [event log and ledger anchors](wallet-event-log-and-anchors.md). This stage reuses them unchanged and adds the verifier procedure above.
 
 ### Stage 2 — Standing outputs (pilot for agent wallets)
 
@@ -230,4 +230,4 @@ openWallet artifacts in this leg:
 
 ## Relationships
 
-[Wallet and MFA overview](wallet-mfa-overview.md) maps the authentication packet this profile extends. [Threats, operations and governance](wallet-kaspa-operations-and-risk.md) holds the threat model, runbook, legal questions, cost model, exit plan, licences and cryptographic agility for this profile. [Verification references and custody](wallet-mfa-verification-references.md) defines the custody ceiling that applies to any key spending a standing output. The log, anchors, Bitcoin commitments and archival node are specified in openMFA's agent authentication note, currently on a working branch: <https://github.com/opensoft/openMFA-spec/blob/claude/kind-hopper-f7vqdm/ideation/brainstorm/openmfa-agent-authentication.md>. Adopting any stage requires an OpenSpec change in this leg and a Speckit feature.
+[Wallet and MFA overview](wallet-mfa-overview.md) maps the authentication packet this profile extends. [Threats, operations and governance](wallet-kaspa-operations-and-risk.md) holds the threat model, runbook, legal questions, cost model, exit plan, licences and cryptographic agility for this profile. [Verification references and custody](wallet-mfa-verification-references.md) defines the custody ceiling that applies to any key spending a standing output. [Event log and ledger anchors](wallet-event-log-and-anchors.md) specifies the log, anchors, Bitcoin commitments and archival node. The agent certifier model that the log's certification events follow is in openMFA's agent authentication note, currently on a working branch: <https://github.com/opensoft/openMFA-spec/blob/claude/kind-hopper-f7vqdm/ideation/brainstorm/openmfa-agent-authentication.md>. Adopting any stage requires an OpenSpec change in this leg and a Speckit feature.
