@@ -14,3 +14,5 @@ Captured: 2026-11-10
 ## Packet
 
 [Wallet and MFA overview](wallet-mfa-overview.md) links the atomic ideas, synthesis, shared contracts, and owning repositories.
+
+[Distributed verification with Kaspa](wallet-kaspa-distributed-verification.md) recommends an optional Kaspa profile, staged from anchored status checks to on-ledger standing outputs, shipped complete and independently verifiable.
