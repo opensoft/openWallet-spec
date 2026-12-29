@@ -22,6 +22,7 @@ The current core contracts and validator are the baseline. Runtime integration i
 - [Wallet synthesis](wallet-mfa-synthesis-wallet-profile.md)
   - [Proof profile](wallet-mfa-proof-profile.md)
   - [Verification references](wallet-mfa-verification-references.md)
+    - [Face factor pairing](wallet-mfa-face-factor-pairing.md)
 
 ## Ownership and fit
 

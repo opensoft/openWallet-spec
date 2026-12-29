@@ -14,3 +14,5 @@ Captured: 2026-11-10
 ## Packet
 
 [Wallet and MFA overview](wallet-mfa-overview.md) links the atomic ideas, synthesis, shared contracts, and owning repositories.
+
+[Face factor pairing](wallet-mfa-face-factor-pairing.md) states what openWallet preserves when openMFA pairs a wallet binding with a face factor.
