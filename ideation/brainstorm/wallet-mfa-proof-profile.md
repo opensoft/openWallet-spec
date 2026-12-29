@@ -30,4 +30,4 @@ Public records hold references and public verification material. Secrets stay in
 
 ## Relationships
 
-[Verification references](wallet-mfa-verification-references.md) adds assurance. [Wallet synthesis](wallet-mfa-synthesis-wallet-profile.md) joins them. [Shared contracts](https://github.com/opensoft/openxFactory/blob/docs/wallet-mfa-design/ideation/brainstorm/wallet-mfa-shared-contracts.md) describes the cross-product envelope.
+[Verification references](wallet-mfa-verification-references.md) adds assurance. [Wallet synthesis](wallet-mfa-synthesis-wallet-profile.md) joins them. [Shared contracts](https://github.com/opensoft/openxFactory/blob/main/ideation/brainstorm/wallet-mfa-shared-contracts.md) describes the cross-product envelope.
