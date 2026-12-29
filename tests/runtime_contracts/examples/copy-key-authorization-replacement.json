@@ -1,0 +1,13 @@
+{
+  "profile": "openwallet.copy-key-authorization.v0",
+  "alg": "Ed25519",
+  "key_ref": "sha256:44829d515c68354bc924cfeb014e00c1b953b830959f247db0d8905bd42332a7",
+  "wallet_ref": "wallet:example-w17",
+  "copy_key": "e-0PsAs1gecl8AJb2TGqaOGpBUMz8Kj_1B7kjkcke0o",
+  "sign_out_number": 5,
+  "custody_model": "isolated_invocable",
+  "replaces_main_key": "sha256:3916efd09398fd8d16932126a0f4f49559a5351f45abe4bc311084ce7d3a5ef3",
+  "not_before": 1800090700,
+  "expires_at": 1800177100,
+  "signature": "BEh_LvdE0X6OF1JWnzjZRW_EVkhyLqTG4CNo_NkuOxMnEPXndKgxJZmXyCeWWup4x79zFYjjn7OwgxpT1T3aDg"
+}

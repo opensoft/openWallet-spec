@@ -1,0 +1,96 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:openwallet:copy-key-authorization:v0",
+  "$comment": "Draft for review. Not ratified.",
+  "title": "A main key's permission for one short-lived copy key",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "profile",
+    "alg",
+    "key_ref",
+    "wallet_ref",
+    "copy_key",
+    "sign_out_number",
+    "custody_model",
+    "replaces_main_key",
+    "not_before",
+    "expires_at",
+    "signature"
+  ],
+  "properties": {
+    "profile": {
+      "const": "openwallet.copy-key-authorization.v0"
+    },
+    "alg": {
+      "const": "Ed25519"
+    },
+    "key_ref": {
+      "type": "string",
+      "pattern": "^sha256:[0-9a-f]{64}$",
+      "minLength": 71,
+      "maxLength": 71,
+      "description": "The main key that signed this record. Written as the SHA-256 of the 32 raw public key bytes."
+    },
+    "wallet_ref": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 256,
+      "description": "Trimmed nonempty reference, without controls, DEL or surrogate code points; runtime enforces this Unicode rule."
+    },
+    "copy_key": {
+      "type": "string",
+      "pattern": "^[A-Za-z0-9_-]{42}[AEIMQUYcgkosw048]$",
+      "minLength": 43,
+      "maxLength": 43,
+      "description": "The key that the running copy will use. 32 raw Ed25519 public key bytes in unpadded base64url."
+    },
+    "sign_out_number": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 9007199254740991,
+      "description": "Higher than every earlier number for this wallet."
+    },
+    "custody_model": {
+      "enum": [
+        "holder_readable",
+        "isolated_invocable",
+        "isolated_per_use_authorized"
+      ],
+      "description": "How the copy key is held, from the closed custody registry."
+    },
+    "replaces_main_key": {
+      "anyOf": [
+        {
+          "type": "string",
+          "pattern": "^sha256:[0-9a-f]{64}$",
+          "minLength": 71,
+          "maxLength": 71,
+          "description": "The main key that this one replaces. Written as the SHA-256 of the 32 raw public key bytes."
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "description": "Set only while a new main key proves itself. Null for every ordinary sign-out."
+    },
+    "not_before": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 9007199254740991,
+      "description": "The first moment the copy key may sign. Whole seconds since 1970-01-01 UTC."
+    },
+    "expires_at": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 9007199254740991,
+      "description": "The copy key signs nothing from this moment. Whole seconds since 1970-01-01 UTC."
+    },
+    "signature": {
+      "type": "string",
+      "pattern": "^[A-Za-z0-9_-]{85}[AQgw]$",
+      "minLength": 86,
+      "maxLength": 86
+    }
+  }
+}
