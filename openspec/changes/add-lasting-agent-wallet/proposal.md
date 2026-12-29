@@ -1,12 +1,13 @@
 ---
-Status: proposed for review
+Status: ratified
+Ratified: 2026-12-29 by the project owner for implementation and isolated testing only; see review/ratification-2026-12-29.md for the approved revision and limits.
 code_surface: An additive holder class, new records for copy keys and verified versions, and a signer that checks which service a challenge is for.
 target_release: unallocated; no product version or release tag is reserved here.
 ---
 
 # A wallet for an agent that lasts
 
-**Proposed for review.** This change creates no wallet, issues no key and approves no deployment. [Design](design.md) · [Wallet requirements](specs/openxwallet-lasting-agent-profile/spec.md) · [Signing requirements](specs/wallet-service-bound-signing/spec.md) · [Tasks](tasks.md)
+**Ratified on 2026-12-29 for implementation and isolated testing.** [Decision and scope](review/ratification-2026-12-29.md). This change creates no wallet, issues no key and approves no deployment. [Design](design.md) · [Wallet requirements](specs/openxwallet-lasting-agent-profile/spec.md) · [Signing requirements](specs/wallet-service-bound-signing/spec.md) · [Tasks](tasks.md)
 
 ## Why
 
@@ -41,7 +42,7 @@ None. The core wallet rules, the existing agent profile and the ratified proof k
 | --- | --- | --- |
 | openWallet | Everything above, including one new value in the closed list of holder classes | This proposal |
 | openAgent ([agreed](https://github.com/opensoft/openAgent-spec/blob/74f303d31c1ee3f560592baf210a704d3ec05adb/openspec/changes/add-agent-id-registry/alignment.md)) | Accept the first copy key with a request for an ID, tell the owner which number an agent received and when its ID is suspended, and give each service a name that an agent can match to its connection | openAgent's owners |
-| openMFA (in its draft) | Send the complete challenge to the wallet, and name the registry as the service during a test run | openMFA's owners |
+| openMFA (in its proposal) | Send the complete challenge to the wallet, and name the registry as the service during a test run | openMFA's owners |
 | An agent's owner, such as a factory | Keep the main key, approve each use of it and sign copies out | Each owner |
 
 The shared blockchain log is a separate proposal. Letting a service check an ID without openAgent also comes later.

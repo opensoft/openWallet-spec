@@ -1,15 +1,15 @@
 # Delivery sequence
 
-Work begins only after the project owner ratifies the [proposal](proposal.md). One Speckit feature then owns the detailed task list. This file tracks the decisions and what that feature must show.
+The project owner [ratified the proposal](review/ratification-2026-12-29.md) on 2026-12-29 for implementation and isolated testing with synthetic agents. One Speckit feature owns the detailed task list. This file tracks the decisions and what that feature must show.
 
 ## 1. Settle the decisions
 
 - [x] 1.1 Review the recommended choices in the [design](design.md) and record each as accepted, changed or rejected. All were accepted on 2026-12-29.
 - [x] 1.2 Agree with openAgent on how a service is named, how a wallet learns its agent's number and how the first copy key reaches the registry. [Approved there](https://github.com/opensoft/openAgent-spec/blob/74f303d31c1ee3f560592baf210a704d3ec05adb/openspec/changes/add-agent-id-registry/alignment.md) on 2026-12-29.
-- [ ] 1.3 Agree with openMFA on the format of signed test answers. Its draft already sends the complete challenge.
+- [ ] 1.3 Agree with openMFA on the format of signed test answers. Its proposal already sends the complete challenge.
 - [ ] 1.4 Coordinate the new holder class with the active trust anchor change, which adds another value to the same list.
 - [ ] 1.5 Confirm that the mobile rule for changing an agent's accountable owner stays inside one organization.
-- [ ] 1.6 Record the owner's ratification, including which signed formats it covers.
+- [x] 1.6 Record the owner's ratification, including which signed formats it covers. See the [decision record](review/ratification-2026-12-29.md). It covers none yet.
 
 ## 2. Hand over to one implementation feature
 

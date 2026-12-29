@@ -1,12 +1,12 @@
 # Lasting agent wallet design
 
-**Proposed for review.** [Proposal](proposal.md) · [Wallet requirements](specs/openxwallet-lasting-agent-profile/spec.md) · [Signing requirements](specs/wallet-service-bound-signing/spec.md) · [Tasks](tasks.md)
+**Ratified for implementation and isolated testing.** [Decision](review/ratification-2026-12-29.md) · [Proposal](proposal.md) · [Wallet requirements](specs/openxwallet-lasting-agent-profile/spec.md) · [Signing requirements](specs/wallet-service-bound-signing/spec.md) · [Tasks](tasks.md)
 
 ## Context
 
-openAgent's [ratified design](https://github.com/opensoft/openAgent-spec/blob/74f303d31c1ee3f560592baf210a704d3ec05adb/openspec/changes/add-agent-id-registry/design.md) splits the work. openAgent issues agent IDs and keeps the official record. openMFA runs the tests and checks, as set out in its [draft proposal](https://github.com/opensoft/openMFA-spec/blob/89dec7017905d86716cdd5217ecaa4ede79dcc67/openspec/changes/add-agent-baselines-and-checks/proposal.md). openWallet holds the agent's ID and keys. This design covers openWallet's share.
+openAgent's [ratified design](https://github.com/opensoft/openAgent-spec/blob/74f303d31c1ee3f560592baf210a704d3ec05adb/openspec/changes/add-agent-id-registry/design.md) splits the work. openAgent issues agent IDs and keeps the official record. openMFA runs the tests and checks, as set out in its [proposal](https://github.com/opensoft/openMFA-spec/blob/89dec7017905d86716cdd5217ecaa4ede79dcc67/openspec/changes/add-agent-baselines-and-checks/proposal.md). openWallet holds the agent's ID and keys. This design covers openWallet's share.
 
-Every choice marked **Settled** is agreed. The project owner made some of them in openAgent's design and accepted the rest on 2026-12-29. That does not ratify this proposal, and it does not speak for openAgent or openMFA where they must agree. What is still undecided is under [Open Questions](#open-questions).
+Every choice marked **Settled** is agreed. The project owner made some of them in openAgent's design and accepted the rest on 2026-12-29. The [decision record](review/ratification-2026-12-29.md) says what the ratification covers. It does not speak for openAgent or openMFA where they must agree. What is still undecided is under [Open Questions](#open-questions).
 
 ### Words used here
 
@@ -163,7 +163,7 @@ An agent's wallet ends when the agent is retired or gets a new owner. A copy set
 
 ## Migration Plan
 
-1. Ratify this proposal, then agree on the shared points with openAgent and openMFA.
+1. Agree on the remaining shared formats with openAgent and openMFA.
 2. Build the records and keys with synthetic agents, then the signer.
 3. Join all three projects in isolation and run a synthetic agent from first test to retirement.
 4. Seek separate approval before any real wallet, main key or agent.
