@@ -138,3 +138,49 @@ Open [W01–W03 in the adoption record](../../../requirements/mobile-spec-adopti
 | [W01 Wallet onboarding](coverage.md#w01) · [W01-01…W01-12](specs/mobile-wallet-workflows/spec.md#requirement-w01-wallet-onboarding) | Wallet identity, this phone, a distinct recovery endpoint and app linking have separate proofs. An openPass enrollment proves none of them. | Offer the initiating device as its own backup, expire a pairing and decline linking. Check the eligible count and preserved access. |
 | [W02 Identity and authorities](coverage.md#w02) · [W02-01…W02-11](specs/mobile-wallet-workflows/spec.md#requirement-w02-identity-and-authorities) | Custody proof, identity evidence and delegable authority have different meanings. Disclosure conveys only the approved claims. | Present a membership as authority, minimize disclosure and withdraw the parent grant. Check refused claims and descendant access. |
 | [W03 Passkey transfer and recovery](coverage.md#w03) · [W03-01…W03-15](specs/mobile-wallet-workflows/spec.md#requirement-w03-passkey-transfer-and-recovery) | Original backup eligibility limits sharing and migration. A move preserves the source through verified destination use and separate retirement approval. | Mix bound and eligible credentials, interrupt a move and replay a retired entry. Check each destination, site registration and independent copy. |
+
+## Deferred MVP review
+
+**Brett approved this design on 2026-12-29 as part of D1–D6. Delivery remains deferred.** **D3 · Work sign-in.** At W01.4 name the configured issuer and organization before redirect. At W01.5 accept only a current, matching return. Resolve an existing wallet first. A domain, login or membership card supplies no further authority.
+
+**D4 · App access.** At W02.15 separate a one-time disclosure from approval of a narrower grant. At W02.16 and W02.17 show the confirmed grant, dependent withdrawal and independent remaining rights consistently. Refuse expanded or stale requests. Preserve W02-10 withdrawal in First. The four deferred grant rows do not promote the Beta organization card screens.
+
+[Seven decision examples and Spec Kit mapping](../../../specs/026-mobile-wallet-workflows/deferred-mvp.md) · [Joint review D3 and D4](../../../requirements/mobile-deferred-mvp.md#decisions). Keep passkey use independent of these grants.
+<!-- deferred-beta:start -->
+
+## Deferred Beta review
+
+**openWallet · Beta 10 · Design approved by Brett · Delivery deferred · 2026-12-29**
+
+**Membership, delegated access and passkey sharing.** Treat membership, actual permissions and permission to delegate as three different facts. Make each independent copy a separate recipient decision.
+
+A fictional Northstar member can inspect a role before reviewing a narrower permission for Field Notes. Show exactly what would stop if the source ended. For a passkey copy, name the destination wallet and explain that later local unlinking cannot recall an independently accepted copy.
+
+**Dependencies.** Begin with independent holder verification. Apply D3 to work identity and D4 to grant issue and withdrawal. Keep D6 and the original account binding intact. W03 sharing requires a distinct recipient, unlike a move between the holder’s own devices.
+
+**Before wider use.** Require verified membership, source authority, current transfer policy and independently authorized eligible wallets. A reference example cannot establish a supported installed provider or permit sharing in First or Next.
+
+[Review all 14 combinations](../../../specs/026-mobile-wallet-workflows/deferred-beta.md) · [Joint decisions](../../../requirements/mobile-deferred-beta.md#decisions) · [Source coverage](coverage.md)
+
+The examples refine existing scenarios. They leave the selected clients, acceptance counts and implementation tasks unchanged.
+
+<!-- deferred-beta:end -->
+<!-- deferred-future:start -->
+
+## Deferred Future review
+
+**openWallet · Future 10 · Design approved by Brett · Delivery deferred · 2026-12-29**
+
+**Recipient consent for an independent passkey copy.** Require direct comparison of the recipient wallet, explicit holder approval and separate acceptance for one site registration at a time. Reject unsupported paths before exchange.
+
+Preview independent custody and possible site action. Never treat a reference, a provider match, a protected backup or an owned device as recipient consent. Show separate outcomes in a mixed selection.
+
+**Dependencies.** Extend the W03.1 and W03.2 Beta comparison. Keep the registration’s original backup eligibility binding. At 013 an accepted copy cannot prove use of a different replacement credential.
+
+**Before wider use.** Use the existing protected exchange only for authorized compatible endpoints with fresh proofs. Keep keys inside openWallet. Refuse mismatched, expired or retired copies. An unknown reply requires lookup, never another import.
+
+[Review all 12 combinations](../../../specs/026-mobile-wallet-workflows/deferred-future.md) · [Joint decisions](../../../requirements/mobile-deferred-future.md#decisions) · [Source coverage](coverage.md)
+
+The examples refine existing scenarios. They leave the selected clients, acceptance counts and implementation tasks unchanged.
+
+<!-- deferred-future:end -->

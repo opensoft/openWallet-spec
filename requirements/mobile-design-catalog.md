@@ -1,4 +1,16 @@
 # openWallet mobile design catalog
+<!-- deferred-future:start -->
+
+[Deferred Future decisions](mobile-deferred-future.md) · [Combination register](mobile-deferred-future.csv) · **Design approved by Brett on 2026-12-29** · 166 local combinations across 65 previews. All 394 across both products remain deferred for delivery. The approved MVP and Beta decisions and delivery scope are unchanged.
+
+<!-- deferred-future:end -->
+<!-- deferred-beta:start -->
+
+[Deferred Beta decisions](mobile-deferred-beta.md) · [Combination register](mobile-deferred-beta.csv) · **Design approved by Brett on 2026-12-29** · 59 local combinations across 26 previews. All 489 across both products remain deferred for delivery. The previous MVP decisions and approved scope are unchanged.
+
+<!-- deferred-beta:end -->
+
+[Deferred MVP decisions](mobile-deferred-mvp.md) · [Passkey decisions](mobile-deferred-mvp.md#passkeys) · **Design approved** · Seven openWallet combinations on five screens · 21 across both products. Brett approved D1–D6 on 2026-12-29 for design and specification only. All 21 remain deferred for delivery.
 
 [Delivery evidence closure approved](mobile-delivery-evidence-closure.md) · [Delivery evidence reconciliation approved](mobile-delivery-evidence-reconciliation.md) · [Delivery evidence handoff approved](mobile-delivery-evidence-handoff.md) · [Delivery evidence readiness approved](mobile-delivery-evidence-readiness.md) · [Delivery evidence plan approved](mobile-delivery-evidence.md) · [Delivery dependencies approved](mobile-delivery-dependencies.md) · [Delivery scope approved](mobile-delivery-scope.md) · [Delivery handoff approved](mobile-delivery-handoff.md) · [Delivery readiness approved](mobile-delivery-readiness.md) · [Delivery plan approved](mobile-delivery-plan.md) · [Delivery baseline approved](mobile-delivery-baseline.md) · [Implementation readiness approved](mobile-speckit-readiness.md) · [11 approved clarifications](mobile-speckit-convergence.md) · [14 approved task lists](mobile-speckit-tasks.md) · [14 approved plans](mobile-speckit-planning.md) · [Approved Speckit handoff](mobile-speckit-handoff.md) · [Formal OpenSpec adoption](mobile-spec-adoption.md) · [Wave two approvals](#dependencies-for-wave-two) · [Wave one approvals](#batch-review) · [Proposals](#workflow-coverage) · [Review index](#workflow-index) · [Linked sign-ins](#linked-sign-ins)
 
@@ -167,6 +179,8 @@ openPass · X02-12, X02-13
 
 ## W01 Wallet onboarding
 
+**Design approved** · [D3 · Work sign-in · W01.4–5](../specs/026-mobile-wallet-workflows/deferred-mvp.md#work-account) · [Joint decisions](mobile-deferred-mvp.md#decisions)
+
 **Wave two approvals** · [W2-17](#w2-17-wallet-custody-and-recovery-readiness) · [W2-23](#w2-23-verified-passkey-handoff)
 
 **Design approved · 18 MVP** · [Workflow](../openspec/changes/define-mobile-wallet-workflows/design.md#wallet-w01-wallet-onboarding) · [Preview mapping](../openspec/changes/define-mobile-wallet-workflows/coverage.md#w01) · [Adopted criteria W01-01 to W01-12](../openspec/changes/define-mobile-wallet-workflows/specs/mobile-wallet-workflows/spec.md#requirement-w01-wallet-onboarding)
@@ -200,6 +214,13 @@ Start with an existing account or creation, confirm the wallet identity and sepa
 **Review boundary.** The recovery endpoint must be independently verified. X01 owns the openPass-side link. Neither product requires the other for standalone use.
 
 ## W02 Identity and authorities
+<!-- deferred-beta:start -->
+
+**Deferred Beta · Design approved** · [026 · 10 combinations](../specs/026-mobile-wallet-workflows/deferred-beta.md#screen-index) · [Joint decisions](mobile-deferred-beta.md#decisions)
+
+<!-- deferred-beta:end -->
+
+**Design approved** · [D4 · Continuing access · W02.15–17](../specs/026-mobile-wallet-workflows/deferred-mvp.md#continuing-access) · [Joint decisions](mobile-deferred-mvp.md#decisions)
 
 **Wave two approvals** · [W2-17](#w2-17-wallet-custody-and-recovery-readiness)
 
@@ -234,6 +255,16 @@ Open My identity to inspect a credential, organization or authority. Follow an a
 **Review boundary.** An identity claim identifies a subject. Delegable authority needs an eligible source grant. Ending membership invalidates only the rights that depend on it.
 
 ## W03 Passkey transfer and recovery
+<!-- deferred-future:start -->
+
+**Deferred Future · Design approved** · [026 · 12 combinations](../specs/026-mobile-wallet-workflows/deferred-future.md#screen-index) · [Joint decisions](mobile-deferred-future.md#decisions)
+
+<!-- deferred-future:end -->
+<!-- deferred-beta:start -->
+
+**Deferred Beta · Design approved** · [026 · 4 combinations](../specs/026-mobile-wallet-workflows/deferred-beta.md#screen-index) · [Joint decisions](mobile-deferred-beta.md#decisions)
+
+<!-- deferred-beta:end -->
 
 **Wave two approvals** · [W2-17](#w2-17-wallet-custody-and-recovery-readiness) · [W2-18](#w2-18-passkey-transfer-eligibility) · [W2-23](#w2-23-verified-passkey-handoff)
 
@@ -268,6 +299,11 @@ Choose sharing, moving devices or loss recovery from Passkey tools. Review each 
 **Review boundary.** Only eligible wallet endpoints handle protected material. Device-bound credentials require site enrollment. The openPass Emergency Kit and an app link cannot restore wallet keys.
 
 ## W04 Agent registration
+<!-- deferred-beta:start -->
+
+**Deferred Beta · Design approved** · [027 · 3 combinations](../specs/027-mobile-agent-management/deferred-beta.md#screen-index) · [Joint decisions](mobile-deferred-beta.md#decisions)
+
+<!-- deferred-beta:end -->
 
 **Wave two approvals** · [W2-19](#w2-19-agent-identity-changes) · [W2-24](#w2-24-independent-agent-sign-in-decisions)
 
@@ -306,6 +342,16 @@ Start in Agents and choose Register an agent for a named organization. Return to
 **Review boundary.** Use the existing agent profile and its runtime vocabulary binding. Issuer evidence, workload key control and accountable owner acceptance are prerequisites. W06 covers descendants and X02 covers a separate sign-in decision.
 
 ## W05 Agent directory and groups
+<!-- deferred-future:start -->
+
+**Deferred Future · Design approved** · [027 · 18 combinations](../specs/027-mobile-agent-management/deferred-future.md#screen-index) · [Joint decisions](mobile-deferred-future.md#decisions)
+
+<!-- deferred-future:end -->
+<!-- deferred-beta:start -->
+
+**Deferred Beta · Design approved** · [027 · 12 combinations](../specs/027-mobile-agent-management/deferred-beta.md#screen-index) · [Joint decisions](mobile-deferred-beta.md#decisions)
+
+<!-- deferred-beta:end -->
 
 **Wave two approvals** · [W2-19](#w2-19-agent-identity-changes)
 
@@ -344,6 +390,11 @@ Browse Agents by organization, category, status or group and return from a detai
 **Review boundary.** Group policies constrain current grants. The live wallet and assignment records decide eligibility. W04 owns identity checks and W06 owns revocation through a delegation chain.
 
 ## W06 Subagent delegation
+<!-- deferred-future:start -->
+
+**Deferred Future · Design approved** · [027 · 42 combinations](../specs/027-mobile-agent-management/deferred-future.md#screen-index) · [Joint decisions](mobile-deferred-future.md#decisions)
+
+<!-- deferred-future:end -->
 
 **Wave two approvals** · [W2-20](#w2-20-delegation-and-live-limits) · [W2-24](#w2-24-independent-agent-sign-in-decisions)
 
@@ -378,6 +429,11 @@ Open an agent’s delegation tree, select a parent and assign a narrower task to
 **Review boundary.** Use W04 identities and the W12 request queue. Live ancestor grants, depth and independent holder rules govern every assignment and exercise. A cached tree alone cannot authorize use.
 
 ## W07 Agent security
+<!-- deferred-future:start -->
+
+**Deferred Future · Design approved** · [028 · 8 combinations](../specs/028-mobile-agent-protection/deferred-future.md#screen-index) · [Joint decisions](mobile-deferred-future.md#decisions)
+
+<!-- deferred-future:end -->
 
 **Wave two approvals** · [W2-19](#w2-19-agent-identity-changes)
 
@@ -412,6 +468,11 @@ Open Security from the agent directory, filter the portfolio and follow one find
 **Review boundary.** The active W08 version defines thresholds. Example timings are illustrative. W05 owns the agent profile, W09 rotation and W10 containment. Evidence gaps remain visible.
 
 ## W08 Security policies
+<!-- deferred-future:start -->
+
+**Deferred Future · Design approved** · [028 · 43 combinations](../specs/028-mobile-agent-protection/deferred-future.md#screen-index) · [Joint decisions](mobile-deferred-future.md#decisions)
+
+<!-- deferred-future:end -->
 
 **Wave two approvals** · [W2-21](#w2-21-approval-rules-and-reviewer-changes)
 
@@ -446,6 +507,16 @@ Open Security policies, edit a draft and compare it with the active version befo
 **Review boundary.** W07 supplies findings, W10 tracks holds, W13 handles review work and W09 manages credentials. Thresholds and activation examples require an authorized policy owner.
 
 ## W09 Credential rotation
+<!-- deferred-future:start -->
+
+**Deferred Future · Design approved** · [028 · 6 combinations](../specs/028-mobile-agent-protection/deferred-future.md#screen-index) · [Joint decisions](mobile-deferred-future.md#decisions)
+
+<!-- deferred-future:end -->
+<!-- deferred-beta:start -->
+
+**Deferred Beta · Design approved** · [028 · 3 combinations](../specs/028-mobile-agent-protection/deferred-beta.md#screen-index) · [Joint decisions](mobile-deferred-beta.md#decisions)
+
+<!-- deferred-beta:end -->
 
 **Wave two approvals** · [W2-22](#w2-22-containment-and-external-confirmation)
 
@@ -480,6 +551,11 @@ Follow an expiring credential from the rotation queue to its custodian. Track re
 **Review boundary.** Wallet signing keys remain with their custodian. Linked credentials require openPass authorization and service confirmation. W10 retains containment during incident recovery.
 
 ## W10 Compromised agent
+<!-- deferred-beta:start -->
+
+**Deferred Beta · Design approved** · [028 · 2 combinations](../specs/028-mobile-agent-protection/deferred-beta.md#screen-index) · [Joint decisions](mobile-deferred-beta.md#decisions)
+
+<!-- deferred-beta:end -->
 
 **Wave two approvals** · [W2-22](#w2-22-containment-and-external-confirmation)
 
@@ -514,6 +590,11 @@ Open an incident from Security and follow the affected branch from suspension to
 **Review boundary.** Use W06 for descendants and W09 for rotations. External provider sign-out and linked openPass changes need their own confirmations. Recovery checks cannot release an agent to work.
 
 ## W11 Agent access requests
+<!-- deferred-beta:start -->
+
+**Deferred Beta · Design approved** · [029 · 2 combinations](../specs/029-mobile-agent-oversight/deferred-beta.md#screen-index) · [Joint decisions](mobile-deferred-beta.md#decisions)
+
+<!-- deferred-beta:end -->
 
 **Wave two approvals** · [W2-20](#w2-20-delegation-and-live-limits) · [W2-24](#w2-24-independent-agent-sign-in-decisions)
 
@@ -548,6 +629,16 @@ Open a task from Approvals or begin with an approved directory agent. Return to 
 **Review boundary.** W04 establishes the agent, W06 supplies any ancestor chain and W12 owns routing. A notification conveys no authority. A one-action decision cannot extend an underlying grant.
 
 ## W12 Approval Center
+<!-- deferred-future:start -->
+
+**Deferred Future · Design approved** · [029 · 9 combinations](../specs/029-mobile-agent-oversight/deferred-future.md#screen-index) · [Joint decisions](mobile-deferred-future.md#decisions)
+
+<!-- deferred-future:end -->
+<!-- deferred-beta:start -->
+
+**Deferred Beta · Design approved** · [029 · 23 combinations](../specs/029-mobile-agent-oversight/deferred-beta.md#screen-index) · [Joint decisions](mobile-deferred-beta.md#decisions)
+
+<!-- deferred-beta:end -->
 
 **Wave two approvals** · [W2-20](#w2-20-delegation-and-live-limits) · [W2-21](#w2-21-approval-rules-and-reviewer-changes) · [W2-24](#w2-24-independent-agent-sign-in-decisions)
 
@@ -594,6 +685,11 @@ Filter Approvals by category or agent, inspect one request and return to the ori
 **Review boundary.** W05 owns directory records, W06 owns delegated authority and X02 owns the separate openPass login choice. Only the current assigned reviewer can decide. Sample category totals illustrate scale.
 
 ## W13 Permission reviews
+<!-- deferred-future:start -->
+
+**Deferred Future · Design approved** · [029 · 21 combinations](../specs/029-mobile-agent-oversight/deferred-future.md#screen-index) · [Joint decisions](mobile-deferred-future.md#decisions)
+
+<!-- deferred-future:end -->
 
 **Wave two approvals** · [W2-21](#w2-21-approval-rules-and-reviewer-changes)
 
@@ -628,6 +724,11 @@ Open the review inbox, inspect the next deadline and decide each permission on i
 **Review boundary.** W08 supplies review policy, W11 the live grant and W14 the audit trail. A reminder, escalation or review date cannot reset a grant’s expiry or usage budget.
 
 ## W14 Agent activity and audit
+<!-- deferred-future:start -->
+
+**Deferred Future · Design approved** · [029 · 7 combinations](../specs/029-mobile-agent-oversight/deferred-future.md#screen-index) · [Joint decisions](mobile-deferred-future.md#decisions)
+
+<!-- deferred-future:end -->
 
 **Wave two approvals** · [W2-22](#w2-22-containment-and-external-confirmation) · [W2-24](#w2-24-independent-agent-sign-in-decisions)
 
