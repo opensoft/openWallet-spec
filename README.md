@@ -26,6 +26,11 @@ code in one repository is reviewed identically.
 
 Topic: `xf-project-openwallet`.
 
+Explore the [mobile design catalog](requirements/mobile-design-catalog.md) for
+wallet workflows and links to openPass. The [mobile adoption record](requirements/mobile-spec-adoption.md)
+identifies the approved requirements and acceptance scenarios. The [Speckit handoff](requirements/mobile-speckit-handoff.md)
+links each mobile change to its approved feature specification and planned checks.
+
 ## Status: pre-carve
 
 Content arrives at the carve from
