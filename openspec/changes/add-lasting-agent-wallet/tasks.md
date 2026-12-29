@@ -1,0 +1,28 @@
+# Delivery sequence
+
+Work begins only after the project owner ratifies the [proposal](proposal.md). One Speckit feature then owns the detailed task list. This file tracks the decisions and what that feature must show.
+
+## 1. Settle the decisions
+
+- [ ] 1.1 Review each choice marked "Recommended" in the [design](design.md) and record it as accepted, changed or rejected.
+- [ ] 1.2 Agree with openAgent on how a service is named, how a wallet learns its agent's number and how the first copy key reaches the registry.
+- [ ] 1.3 Agree with openMFA on sending the complete challenge and on the format of signed test answers.
+- [ ] 1.4 Coordinate the new holder class with the active trust anchor change, which adds another value to the same list.
+- [ ] 1.5 Record the owner's ratification, including which signed formats it covers.
+
+## 2. Hand over to one implementation feature
+
+- [ ] 2.1 Create the paired spec and code feature. Add the holder class and draft the copy key and version records. Show that every existing record and test still passes unchanged.
+- [ ] 2.2 Add a way to replace a wallet's first key without deleting its history. Test a planned replacement and a lost key.
+- [ ] 2.3 Build copy keys with a controllable clock. Cover expiry, a repeated sign-out number, a newer sign-out, check-in and a replaced main key.
+- [ ] 2.4 Test that any change to an agent ends its grants while its wallet, number and key checks continue.
+- [ ] 2.5 Suspend and restore a wallet. Show that its grants pause, and that a grant which ended meanwhile does not return.
+- [ ] 2.6 Build the signer. Cover a challenge for another service, a bare fingerprint, an unknown issuer and a signature reused for another purpose.
+- [ ] 2.7 Run one synthetic agent end to end with the isolated openAgent registry and openMFA checks. Include a dishonest service that passes along another service's challenge.
+- [ ] 2.8 Record isolated evidence separately from any claim about real agents.
+
+## 3. Ask for separate decisions
+
+- [ ] 3.1 Request approval before creating a wallet for any real agent or choosing who holds real main keys.
+- [ ] 3.2 Propose the shared blockchain log, after rechecking the chain facts in its design note.
+- [ ] 3.3 Propose checking an ID without openAgent as a later change.
