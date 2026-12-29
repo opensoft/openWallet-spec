@@ -29,7 +29,9 @@ It names no agent number, because the first one is signed before the agent has a
 
 The proof's bytes do not change. Its `binding_ref` is the digest of this record, `binding_revision` is the sign-out number, `key_ref` is the copy key and `custody_ref` is the custody model.
 
-## Choice that needs a decision
+## Agreed choice
+
+The project owner agreed to this choice on 2026-12-29. Agreeing to a choice does not ratify a format.
 
 **A replacement names the key it replaces.** Without that field, an ordinary sign-out signed by a proposed key would look the same as a replacement.
 
