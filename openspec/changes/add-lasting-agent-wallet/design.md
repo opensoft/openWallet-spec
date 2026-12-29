@@ -6,7 +6,7 @@
 
 openAgent's [ratified design](https://github.com/opensoft/openAgent-spec/blob/3de23127430a8abbc19c146b3735f18ca002e87b/openspec/changes/add-agent-id-registry/design.md) splits the work. openAgent issues agent IDs and keeps the official record. openMFA runs the tests and checks, as set out in its [draft proposal](https://github.com/opensoft/openMFA-spec/blob/a2ec76b6bfdbfb1f9f07f436939369618363d45b/openspec/changes/add-agent-baselines-and-checks/proposal.md). openWallet holds the agent's ID and keys. This design covers openWallet's share.
 
-Choices marked **Settled** were made by the project owner in openAgent's design. Choices marked **Recommended** are new here and still need a decision.
+Every choice marked **Settled** is agreed. The project owner made some of them in openAgent's design and accepted the rest on 2026-12-29. That does not ratify this proposal, and it does not speak for openAgent or openMFA where they must agree. What is still undecided is under [Open Questions](#open-questions).
 
 ### Words used here
 
@@ -40,9 +40,9 @@ Choices marked **Settled** were made by the project owner in openAgent's design.
 
 **Settled:** a new holder type, with the existing type unchanged.
 
-**Recommended:**
+**Also settled:**
 
-- Call the new class `lasting_agent`. Names like this are fixed once other projects use them, so it is worth a moment now.
+- Call the new class `lasting_agent`. Names like this cannot change once other projects use them.
 - Put its rules in a profile of its own, beside the agent profile. The core already says that profiles are siblings. Two active changes already edit the core rules, and this one does not need to. The profile only narrows the core. It never lets a key do more.
 - Do not convert existing agent wallets. An owner who wants a lasting agent creates a new wallet for it.
 
@@ -63,7 +63,7 @@ flowchart LR
 
 **Settled:** the main key stays off the machine where the agent runs, and each running copy has a short-lived key. In openAgent's tests a copy key lasts 24 hours.
 
-**Recommended:**
+**Also settled:**
 
 - The main key signs copy key authorizations and nothing else. It never answers a check, signs a test answer or uses a grant, not even for the first tests.
 - For those first tests, the owner sends the first copy key's authorization with the request for an ID. The registry can then give openMFA the key that will sign the answers. openAgent must agree to this.
@@ -81,9 +81,9 @@ A copy key's authorization names the wallet, the key, the sign-out number, the s
 | Copy key expired or retired | No | No |
 | Main key replaced since the authorization | No | No |
 
-**Recommended:** when the owner checks a copy in, retire its key at once instead of waiting for it to expire.
+**Settled:** when the owner checks a copy in, retire its key at once instead of waiting for it to expire.
 
-**Recommended:** limit a grant by how the copy key is held, never by how the main key is held. The core sets a wallet's upper limit from its first key. For a lasting agent that is the main key, which is well protected but never uses a grant. Without this rule, a grant could allow unsupervised action through a copy key sitting in an ordinary file.
+**Settled:** limit a grant by how the copy key is held, never by how the main key is held. The core sets a wallet's upper limit from its first key. For a lasting agent that is the main key, which is well protected but never uses a grant. Without this rule, a grant could allow unsupervised action through a copy key sitting in an ordinary file.
 
 Every copy key stays listed after it ends, so an old signature can still be traced. With daily sign-outs that adds a few hundred short entries a year.
 
@@ -96,7 +96,7 @@ A version record lists the agent's exact setup, using the same parts and fingerp
 3. The registry accepts a new verified version, with a new baseline.
 4. A named person approves new grants for that version. Nothing restores the old ones.
 
-**Settled:** grants depend on the latest verified version. **Recommended:** steps 1 and 4 have the same effect as the ratified [drift rules](../add-composition-drift-cascade/specs/openxwallet-agent-profile/spec.md), including an exact model version and no automatic return of grants.
+**Settled:** grants depend on the latest verified version. Steps 1 and 4 have the same effect as the ratified [drift rules](../add-composition-drift-cascade/specs/openxwallet-agent-profile/spec.md), including an exact model version and no automatic return of grants.
 
 This matters for the next baseline too. An agent with no grants can still pass a check, so it can still be tested.
 
@@ -104,7 +104,7 @@ This matters for the next baseline too. An agent with no grants can still pass a
 
 **Settled:** a new key keeps the same name and number, and the old key stops working.
 
-**Recommended:** replacing the main key also ends every copy key it authorized. The owner signs the agent out again under the new key. This interrupts the running copy, but it means a stolen main key leaves nothing usable behind.
+**Also settled:** replacing the main key also ends every copy key it authorized. The owner signs the agent out again under the new key. This interrupts the running copy, but it means a stolen main key leaves nothing usable behind.
 
 The current wallet format cannot retire a wallet's first key on its own. The implementation feature must add a way to do that and keep the old key listed.
 
@@ -128,7 +128,7 @@ sequenceDiagram
 
 The result is the same if the challenge reaches the agent directly from openMFA. The wallet still sees that the two names differ.
 
-**Recommended:**
+**Settled:**
 
 - The wallet receives the complete challenge and works out the fingerprint itself. It refuses a bare fingerprint.
 - The program that holds the connection tells the wallet which service that is. The name never comes from the challenge, a message or the agent's own words, because all of those can be written by someone else.
@@ -143,7 +143,7 @@ The proof that leaves the wallet keeps its ratified format, byte for byte. Only 
 
 The wallet stores the agent ID exactly as issued and checks that it matches the wallet's number and main key. Showing the ID proves nothing by itself, and holding it gives no permission.
 
-**Recommended:** when an agent's ID is suspended, its owner suspends the wallet too. The current wallet format already supports this. A suspended wallet signs nothing and its grants cannot be used. Lifting the suspension brings back only what has not ended in the meantime.
+**Settled:** when an agent's ID is suspended, its owner suspends the wallet too. The current wallet format already supports this. A suspended wallet signs nothing and its grants cannot be used. Lifting the suspension brings back only what has not ended in the meantime.
 
 An agent's wallet ends when the agent is retired or gets a new owner. A copy set up to live separately starts with a new wallet. No key or grant moves across. **Settled.**
 
@@ -170,6 +170,7 @@ An agent's wallet ends when the agent is retired or gets a new owner. A copy set
 
 ## Open Questions
 
+- Does the approved mobile rule for [changing the accountable owner](../define-mobile-agent-management/specs/mobile-agent-management/spec.md) apply only inside one organization? It keeps the wallet and its key. This design reads it as one person taking over from another, which fits. A new owning organization needs a new wallet.
 - Who may approve replacing a lost main key, and what proof must they give?
 - How is a service named when it has no web address, such as one inside a private network?
 - How often do copies need a fresh key in practice, and does that interrupt their work?

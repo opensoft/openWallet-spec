@@ -4,11 +4,12 @@ Work begins only after the project owner ratifies the [proposal](proposal.md). O
 
 ## 1. Settle the decisions
 
-- [ ] 1.1 Review each choice marked "Recommended" in the [design](design.md) and record it as accepted, changed or rejected.
+- [x] 1.1 Review the recommended choices in the [design](design.md) and record each as accepted, changed or rejected. All were accepted on 2026-12-29.
 - [ ] 1.2 Agree with openAgent on how a service is named, how a wallet learns its agent's number and how the first copy key reaches the registry.
 - [ ] 1.3 Agree with openMFA on sending the complete challenge and on the format of signed test answers.
 - [ ] 1.4 Coordinate the new holder class with the active trust anchor change, which adds another value to the same list.
-- [ ] 1.5 Record the owner's ratification, including which signed formats it covers.
+- [ ] 1.5 Confirm that the mobile rule for changing an agent's accountable owner stays inside one organization.
+- [ ] 1.6 Record the owner's ratification, including which signed formats it covers.
 
 ## 2. Hand over to one implementation feature
 
