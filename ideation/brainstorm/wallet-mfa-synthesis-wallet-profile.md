@@ -21,7 +21,7 @@ A separate human approval uses a distinct domain subject and separate session. I
 
 Retired keys, revoked standing or grant chains, and changed agent composition refuse exercise. Runtime adapters must preserve immediate revocation requirements. Token expiry alone is insufficient.
 
-The [integration envelope](https://github.com/opensoft/openxFactory/blob/docs/wallet-mfa-design/ideation/brainstorm/wallet-mfa-shared-contracts.md) requires coordinated ownership and versioning across products. The wallet owns proof production. openMFA owns additional verification.
+The [integration envelope](https://github.com/opensoft/openxFactory/blob/main/ideation/brainstorm/wallet-mfa-shared-contracts.md) requires coordinated ownership and versioning across products. The wallet owns proof production. openMFA owns additional verification.
 
 ## Open decisions
 
