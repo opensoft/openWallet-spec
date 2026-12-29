@@ -1,0 +1,9 @@
+# Keep the approved mobile specifications and evidence tables byte-stable.
+openspec/changes/define-mobile-*/.openspec.yaml text eol=lf
+openspec/changes/define-mobile-*/**/*.md text eol=lf
+specs/???-mobile-*/**/*.md text eol=lf
+requirements/mobile-*.md text eol=lf
+requirements/mobile-delivery*/*.md text eol=lf
+requirements/mobile-delivery*/*.csv text eol=lf
+# A single space marks an empty context line in the preserved unified diff.
+requirements/mobile-delivery/tracked-review.diff text eol=lf whitespace=-blank-at-eol,-blank-at-eof

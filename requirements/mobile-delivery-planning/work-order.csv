@@ -1,0 +1,83 @@
+step,feature,increment,phase,task,after,allowed_pair,primary_scenarios,planned_checks,test_path,execution
+10,026-mobile-wallet-workflows,US1,Setup,026/T001,,,,pytest,tests/mobile_wallet/wallet_workflows/test_026_setup.py,deferred
+10,026-mobile-wallet-workflows,US1,Foundation,026/T002,026/T001,,,pytest,tests/mobile_wallet/wallet_workflows/test_026_foundation.py,deferred
+10,026-mobile-wallet-workflows,US1,Story,026/T003,026/T002,,,pytest,tests/mobile_wallet/wallet_workflows/test_026_us1_records.py,deferred
+10,026-mobile-wallet-workflows,US1,Story,026/T004,026/T003,,,pytest,tests/mobile_wallet/wallet_workflows/test_026_us1_records.py,deferred
+10,026-mobile-wallet-workflows,US1,Story,026/T005,026/T004,,,pytest,tests/mobile_wallet/wallet_workflows/test_026_us1_records.py,deferred
+10,026-mobile-wallet-workflows,US1,Story,026/T006,026/T005,,,pytest,tests/mobile_wallet/wallet_workflows/test_026_us1_records.py,deferred
+10,026-mobile-wallet-workflows,US1,Story,026/T007,026/T006,026/T008,W01-01 W01-02 W01-05 W01-06 W01-07 W01-10,pytest,tests/mobile_wallet/wallet_workflows/test_026_us1_rules.py,deferred
+10,026-mobile-wallet-workflows,US1,Story,026/T008,026/T006,026/T007,,pytest,tests/mobile_wallet/wallet_workflows/test_026_us1_view.py,deferred
+10,026-mobile-wallet-workflows,US1,Story,026/T009,026/T007 026/T008,,W01-03 W01-08 W01-11,pytest,tests/mobile_wallet/wallet_workflows/test_026_us1_rules.py,deferred
+10,026-mobile-wallet-workflows,US1,Story,026/T010,026/T009,,W01-04 W01-09 W01-12,pytest,tests/mobile_wallet/wallet_workflows/test_026_us1_rules.py,deferred
+10,026-mobile-wallet-workflows,US1,Story,026/T011,026/T010,,,pytest,tests/mobile_wallet/wallet_workflows/test_026_us1_flow.py,deferred
+10,026-mobile-wallet-workflows,US2,Story,026/T012,026/T011,,,pytest,tests/mobile_wallet/wallet_workflows/test_026_us2_records.py,deferred
+10,026-mobile-wallet-workflows,US2,Story,026/T013,026/T012,026/T014,W02-01 W02-02 W02-03 W02-05 W02-06 W02-07 W02-08 W02-11,pytest,tests/mobile_wallet/wallet_workflows/test_026_us2_rules.py,deferred
+10,026-mobile-wallet-workflows,US2,Story,026/T014,026/T012,026/T013,,pytest,tests/mobile_wallet/wallet_workflows/test_026_us2_view.py,deferred
+10,026-mobile-wallet-workflows,US2,Story,026/T015,026/T013 026/T014,,W02-04 W02-09 W02-10,pytest,tests/mobile_wallet/wallet_workflows/test_026_us2_rules.py,deferred
+10,026-mobile-wallet-workflows,US2,Story,026/T016,026/T015,,,pytest,tests/mobile_wallet/wallet_workflows/test_026_us2_flow.py,deferred
+10,026-mobile-wallet-workflows,US3,Story,026/T017,026/T016,026/T018,W03-01 W03-02 W03-05 W03-06 W03-07 W03-12 W03-13,pytest,tests/mobile_wallet/wallet_workflows/test_026_us3_rules.py,deferred
+10,026-mobile-wallet-workflows,US3,Story,026/T018,026/T016,026/T017,,pytest,tests/mobile_wallet/wallet_workflows/test_026_us3_view.py,deferred
+10,026-mobile-wallet-workflows,US3,Story,026/T019,026/T017 026/T018,,W03-03 W03-04 W03-08 W03-09 W03-10 W03-11 W03-14 W03-15,pytest,tests/mobile_wallet/wallet_workflows/test_026_us3_rules.py,deferred
+10,026-mobile-wallet-workflows,US3,Story,026/T020,026/T019,,,pytest,tests/mobile_wallet/wallet_workflows/test_026_us3_flow.py,deferred
+10,026-mobile-wallet-workflows,Close,Feature close,026/T021,026/T020,,,pytest,tests/mobile_wallet/wallet_workflows/test_026_finish.py,deferred
+11,027-mobile-agent-management,US1,Setup,027/T001,026/T021,,,pytest,tests/mobile_wallet/agent_management/test_027_setup.py,deferred
+11,027-mobile-agent-management,US1,Foundation,027/T002,027/T001,,,pytest,tests/mobile_wallet/agent_management/test_027_foundation.py,deferred
+11,027-mobile-agent-management,US1,Story,027/T003,027/T002,,,pytest,tests/mobile_wallet/agent_management/test_027_us1_records.py,deferred
+11,027-mobile-agent-management,US1,Story,027/T004,027/T003,,,pytest,tests/mobile_wallet/agent_management/test_027_us1_records.py,deferred
+11,027-mobile-agent-management,US1,Story,027/T005,027/T004,027/T006,W04-01 W04-02 W04-05 W04-06 W04-07 W04-08,pytest,tests/mobile_wallet/agent_management/test_027_us1_rules.py,deferred
+11,027-mobile-agent-management,US1,Story,027/T006,027/T004,027/T005,,pytest,tests/mobile_wallet/agent_management/test_027_us1_view.py,deferred
+11,027-mobile-agent-management,US1,Story,027/T007,027/T005 027/T006,,W04-04 W04-11 W04-12 W04-13,pytest,tests/mobile_wallet/agent_management/test_027_us1_rules.py,deferred
+11,027-mobile-agent-management,US1,Story,027/T008,027/T007,,W04-03 W04-09 W04-10 W04-14,pytest,tests/mobile_wallet/agent_management/test_027_us1_rules.py,deferred
+11,027-mobile-agent-management,US1,Story,027/T009,027/T008,,,pytest,tests/mobile_wallet/agent_management/test_027_us1_flow.py,deferred
+11,027-mobile-agent-management,US2,Story,027/T010,027/T009,,,pytest,tests/mobile_wallet/agent_management/test_027_us2_records.py,deferred
+11,027-mobile-agent-management,US2,Story,027/T011,027/T010,027/T012,W05-01 W05-02 W05-03 W05-05 W05-06 W05-07 W05-08 W05-09,pytest,tests/mobile_wallet/agent_management/test_027_us2_rules.py,deferred
+11,027-mobile-agent-management,US2,Story,027/T012,027/T010,027/T011,,pytest,tests/mobile_wallet/agent_management/test_027_us2_view.py,deferred
+11,027-mobile-agent-management,US2,Story,027/T013,027/T011 027/T012,,W05-04 W05-10 W05-11 W05-12,pytest,tests/mobile_wallet/agent_management/test_027_us2_rules.py,deferred
+11,027-mobile-agent-management,US2,Story,027/T014,027/T013,,,pytest,tests/mobile_wallet/agent_management/test_027_us2_flow.py,deferred
+11,027-mobile-agent-management,US3,Story,027/T015,027/T014,,,pytest,tests/mobile_wallet/agent_management/test_027_us3_records.py,deferred
+11,027-mobile-agent-management,US3,Story,027/T016,027/T015,027/T017,W06-01 W06-02 W06-05 W06-06 W06-07,pytest,tests/mobile_wallet/agent_management/test_027_us3_rules.py,deferred
+11,027-mobile-agent-management,US3,Story,027/T017,027/T015,027/T016,,pytest,tests/mobile_wallet/agent_management/test_027_us3_view.py,deferred
+11,027-mobile-agent-management,US3,Story,027/T018,027/T016 027/T017,,W06-03 W06-08 W06-09 W06-12,pytest,tests/mobile_wallet/agent_management/test_027_us3_rules.py,deferred
+11,027-mobile-agent-management,US3,Story,027/T019,027/T018,,W06-04 W06-10 W06-11,pytest,tests/mobile_wallet/agent_management/test_027_us3_rules.py,deferred
+11,027-mobile-agent-management,US3,Story,027/T020,027/T019,,,pytest,tests/mobile_wallet/agent_management/test_027_us3_flow.py,deferred
+11,027-mobile-agent-management,Close,Feature close,027/T021,027/T020,,,pytest,tests/mobile_wallet/agent_management/test_027_finish.py,deferred
+12,028-mobile-agent-protection,US1,Setup,028/T001,027/T021,,,pytest,tests/mobile_wallet/agent_protection/test_028_setup.py,deferred
+12,028-mobile-agent-protection,US1,Foundation,028/T002,028/T001,,,pytest,tests/mobile_wallet/agent_protection/test_028_foundation.py,deferred
+12,028-mobile-agent-protection,US1,Story,028/T003,028/T002,,,pytest,tests/mobile_wallet/agent_protection/test_028_us1_records.py,deferred
+12,028-mobile-agent-protection,US1,Story,028/T004,028/T003,,,pytest,tests/mobile_wallet/agent_protection/test_028_us1_records.py,deferred
+12,028-mobile-agent-protection,US1,Story,028/T005,028/T004,028/T006,W07-01 W07-02 W07-03 W07-04 W07-05 W07-06 W07-07 W07-08 W07-09 W07-10 W07-11 W07-12,pytest,tests/mobile_wallet/agent_protection/test_028_us1_rules.py,deferred
+12,028-mobile-agent-protection,US1,Story,028/T006,028/T004,028/T005,,pytest,tests/mobile_wallet/agent_protection/test_028_us1_view.py,deferred
+12,028-mobile-agent-protection,US1,Story,028/T007,028/T005 028/T006,,W10-01 W10-02 W10-05 W10-06 W10-07 W10-11,pytest,tests/mobile_wallet/agent_protection/test_028_us1_rules.py,deferred
+12,028-mobile-agent-protection,US1,Story,028/T008,028/T007,,W10-03 W10-04 W10-08 W10-09 W10-10,pytest,tests/mobile_wallet/agent_protection/test_028_us1_rules.py,deferred
+12,028-mobile-agent-protection,US1,Story,028/T009,028/T008,,,pytest,tests/mobile_wallet/agent_protection/test_028_us1_flow.py,deferred
+12,028-mobile-agent-protection,US2,Story,028/T010,028/T009,,,pytest,tests/mobile_wallet/agent_protection/test_028_us2_records.py,deferred
+12,028-mobile-agent-protection,US2,Story,028/T011,028/T010,028/T012,W08-01 W08-02 W08-03 W08-05 W08-06 W08-07 W08-08 W08-09,pytest,tests/mobile_wallet/agent_protection/test_028_us2_rules.py,deferred
+12,028-mobile-agent-protection,US2,Story,028/T012,028/T010,028/T011,,pytest,tests/mobile_wallet/agent_protection/test_028_us2_view.py,deferred
+12,028-mobile-agent-protection,US2,Story,028/T013,028/T011 028/T012,,W08-04 W08-10 W08-11 W08-12,pytest,tests/mobile_wallet/agent_protection/test_028_us2_rules.py,deferred
+12,028-mobile-agent-protection,US2,Story,028/T014,028/T013,,,pytest,tests/mobile_wallet/agent_protection/test_028_us2_flow.py,deferred
+12,028-mobile-agent-protection,US3,Story,028/T015,028/T014,,,pytest,tests/mobile_wallet/agent_protection/test_028_us3_records.py,deferred
+12,028-mobile-agent-protection,US3,Story,028/T016,028/T015,028/T017,W09-01 W09-02 W09-05 W09-06 W09-07 W09-08,pytest,tests/mobile_wallet/agent_protection/test_028_us3_rules.py,deferred
+12,028-mobile-agent-protection,US3,Story,028/T017,028/T015,028/T016,,pytest,tests/mobile_wallet/agent_protection/test_028_us3_view.py,deferred
+12,028-mobile-agent-protection,US3,Story,028/T018,028/T016 028/T017,,W09-03 W09-04 W09-09 W09-10 W09-11 W09-12 W09-13,pytest,tests/mobile_wallet/agent_protection/test_028_us3_rules.py,deferred
+12,028-mobile-agent-protection,US3,Story,028/T019,028/T018,,,pytest,tests/mobile_wallet/agent_protection/test_028_us3_flow.py,deferred
+12,028-mobile-agent-protection,Close,Feature close,028/T020,028/T019,,,pytest,tests/mobile_wallet/agent_protection/test_028_finish.py,deferred
+13,029-mobile-agent-oversight,US1,Setup,029/T001,026/T021 027/T021 028/T020,,,pytest,tests/mobile_wallet/agent_oversight/test_029_setup.py,deferred
+13,029-mobile-agent-oversight,US1,Foundation,029/T002,029/T001,,,pytest,tests/mobile_wallet/agent_oversight/test_029_foundation.py,deferred
+13,029-mobile-agent-oversight,US1,Story,029/T003,029/T002,,,pytest,tests/mobile_wallet/agent_oversight/test_029_us1_records.py,deferred
+13,029-mobile-agent-oversight,US1,Story,029/T004,029/T003,,,pytest,tests/mobile_wallet/agent_oversight/test_029_us1_records.py,deferred
+13,029-mobile-agent-oversight,US1,Story,029/T005,029/T004,,,pytest,tests/mobile_wallet/agent_oversight/test_029_us1_records.py,deferred
+13,029-mobile-agent-oversight,US1,Story,029/T006,029/T005,029/T007,W11-01 W11-02 W11-03 W11-04 W11-05 W11-06 W11-07 W11-08 W11-09 W11-10,pytest,tests/mobile_wallet/agent_oversight/test_029_us1_rules.py,deferred
+13,029-mobile-agent-oversight,US1,Story,029/T007,029/T005,029/T006,,pytest,tests/mobile_wallet/agent_oversight/test_029_us1_view.py,deferred
+13,029-mobile-agent-oversight,US1,Story,029/T008,029/T006 029/T007,,W12-01 W12-02 W12-03 W12-04 W12-05 W12-07 W12-08 W12-09 W12-10 W12-11 W12-12,pytest,tests/mobile_wallet/agent_oversight/test_029_us1_rules.py,deferred
+13,029-mobile-agent-oversight,US1,Story,029/T009,029/T008,,W12-06 W12-13 W12-14 W12-15,pytest,tests/mobile_wallet/agent_oversight/test_029_us1_rules.py,deferred
+13,029-mobile-agent-oversight,US1,Story,029/T010,029/T009,,,pytest,tests/mobile_wallet/agent_oversight/test_029_us1_flow.py,deferred
+13,029-mobile-agent-oversight,US2,Story,029/T011,029/T010,,,pytest,tests/mobile_wallet/agent_oversight/test_029_us2_records.py,deferred
+13,029-mobile-agent-oversight,US2,Story,029/T012,029/T011,029/T013,W13-01 W13-03 W13-05 W13-06 W13-08 W13-09,pytest,tests/mobile_wallet/agent_oversight/test_029_us2_rules.py,deferred
+13,029-mobile-agent-oversight,US2,Story,029/T013,029/T011,029/T012,,pytest,tests/mobile_wallet/agent_oversight/test_029_us2_view.py,deferred
+13,029-mobile-agent-oversight,US2,Story,029/T014,029/T012 029/T013,,W13-02 W13-04 W13-07 W13-10 W13-11,pytest,tests/mobile_wallet/agent_oversight/test_029_us2_rules.py,deferred
+13,029-mobile-agent-oversight,US2,Story,029/T015,029/T014,,,pytest,tests/mobile_wallet/agent_oversight/test_029_us2_flow.py,deferred
+13,029-mobile-agent-oversight,US3,Story,029/T016,029/T015,029/T017,W14-01 W14-04 W14-05 W14-06 W14-07 W14-10,pytest,tests/mobile_wallet/agent_oversight/test_029_us3_rules.py,deferred
+13,029-mobile-agent-oversight,US3,Story,029/T017,029/T015,029/T016,,pytest,tests/mobile_wallet/agent_oversight/test_029_us3_view.py,deferred
+13,029-mobile-agent-oversight,US3,Story,029/T018,029/T016 029/T017,,W14-02 W14-03 W14-08 W14-09,pytest,tests/mobile_wallet/agent_oversight/test_029_us3_rules.py,deferred
+13,029-mobile-agent-oversight,US3,Story,029/T019,029/T018,,,pytest,tests/mobile_wallet/agent_oversight/test_029_us3_flow.py,deferred
+13,029-mobile-agent-oversight,Close,Feature close,029/T020,029/T019,,,pytest,tests/mobile_wallet/agent_oversight/test_029_finish.py,deferred
