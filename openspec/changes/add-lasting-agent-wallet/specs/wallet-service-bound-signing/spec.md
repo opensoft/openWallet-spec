@@ -6,12 +6,18 @@ Define what a lasting agent's wallet checks before it signs, so that a dishonest
 
 ### Requirement: The wallet reads the complete challenge
 
-Before a copy key signs an answer to a challenge, the wallet SHALL receive the complete challenge, check its format and calculate its digest itself. It SHALL refuse a digest supplied without the challenge. It SHALL refuse a challenge that has expired or that names a different agent.
+Before a copy key signs an answer to a challenge, the wallet SHALL receive the complete challenge, check its format and calculate its digest itself. It SHALL refuse a digest supplied without the challenge. It SHALL refuse a challenge that has expired or that names a different agent. A challenge names the agent by its full number, or by the registry's request reference until the agent has a number.
 
 #### Scenario: Only a digest is supplied
 
 - **WHEN** a caller asks the wallet to sign a digest and does not supply the challenge
 - **THEN** the wallet refuses
+
+#### Scenario: A new agent has no number yet
+
+- **WHEN** a test run's challenge names the request reference that the wallet carries
+- **THEN** the wallet accepts it as naming this agent
+- **AND** it refuses that reference once the number is recorded
 
 #### Scenario: The challenge and digest differ
 
@@ -20,7 +26,7 @@ Before a copy key signs an answer to a challenge, the wallet SHALL receive the c
 
 ### Requirement: The service must match the connection
 
-The wallet SHALL sign only when the service named in the challenge is the service the agent is connected to. The program that holds the connection SHALL supply that service's verified name. The wallet SHALL NOT take the name from the challenge, from a message or from the agent's own output. If no verified name is available, the wallet SHALL refuse.
+The wallet SHALL sign only when the service named in the challenge is the service the agent is connected to. The program that holds the connection SHALL supply that service's verified name. During a test run, or a check that the registry needs for itself, the service SHALL be the registry. The wallet SHALL NOT take the name from the challenge, from a message or from the agent's own output. If no verified name is available, the wallet SHALL refuse.
 
 #### Scenario: A challenge is passed along
 

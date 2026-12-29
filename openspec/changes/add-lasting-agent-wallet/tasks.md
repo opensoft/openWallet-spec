@@ -5,8 +5,8 @@ Work begins only after the project owner ratifies the [proposal](proposal.md). O
 ## 1. Settle the decisions
 
 - [x] 1.1 Review the recommended choices in the [design](design.md) and record each as accepted, changed or rejected. All were accepted on 2026-12-29.
-- [ ] 1.2 Agree with openAgent on how a service is named, how a wallet learns its agent's number and how the first copy key reaches the registry.
-- [ ] 1.3 Agree with openMFA on sending the complete challenge and on the format of signed test answers.
+- [x] 1.2 Agree with openAgent on how a service is named, how a wallet learns its agent's number and how the first copy key reaches the registry. [Approved there](https://github.com/opensoft/openAgent-spec/blob/74f303d31c1ee3f560592baf210a704d3ec05adb/openspec/changes/add-agent-id-registry/alignment.md) on 2026-12-29.
+- [ ] 1.3 Agree with openMFA on the format of signed test answers. Its draft already sends the complete challenge.
 - [ ] 1.4 Coordinate the new holder class with the active trust anchor change, which adds another value to the same list.
 - [ ] 1.5 Confirm that the mobile rule for changing an agent's accountable owner stays inside one organization.
 - [ ] 1.6 Record the owner's ratification, including which signed formats it covers.
@@ -14,7 +14,7 @@ Work begins only after the project owner ratifies the [proposal](proposal.md). O
 ## 2. Hand over to one implementation feature
 
 - [ ] 2.1 Create the paired spec and code feature. Add the holder class and draft the copy key and version records. Show that every existing record and test still passes unchanged.
-- [ ] 2.2 Add a way to replace a wallet's first key without deleting its history. Test a planned replacement and a lost key.
+- [ ] 2.2 Add a way to replace a wallet's first key without deleting its history. Test a planned replacement, a lost key during a suspension, a proposed key that the registry refuses and a second authorization from it.
 - [ ] 2.3 Build copy keys with a controllable clock. Cover expiry, a repeated sign-out number, a newer sign-out, check-in and a replaced main key.
 - [ ] 2.4 Test that any change to an agent ends its grants while its wallet, number and key checks continue.
 - [ ] 2.5 Suspend and restore a wallet. Show that its grants pause, and that a grant which ended meanwhile does not return.

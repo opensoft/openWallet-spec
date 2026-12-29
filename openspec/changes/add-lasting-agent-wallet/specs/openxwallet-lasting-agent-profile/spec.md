@@ -107,7 +107,7 @@ Each verified version SHALL have a record that names every declared part of the 
 
 ### Requirement: Main key replacement
 
-A main key SHALL be replaced only with the owner's approval and the registry's acceptance of the new key. The wallet, its number and its history SHALL continue. The earlier main key SHALL stop working and stay listed. Every copy key it authorized SHALL end at the same moment.
+A main key SHALL be replaced only with the owner's approval and the registry's acceptance of the new key. The wallet, its number and its history SHALL continue. The earlier main key SHALL stop working and stay listed. Every copy key it authorized SHALL end at the same moment. To prove itself, a proposed main key SHALL sign one copy key authorization for that replacement, even while the wallet is suspended. The authorization SHALL have no effect until the registry accepts the new main key.
 
 #### Scenario: A main key may be stolen
 
@@ -118,7 +118,14 @@ A main key SHALL be replaced only with the owner's approval and the registry's a
 #### Scenario: The registry has not accepted the new key
 
 - **WHEN** a new main key is proposed and the registry has not accepted it
-- **THEN** it authorizes no copy key
+- **THEN** the copy key it authorized signs nothing, and the current main key and its copy keys are unchanged
+- **AND** a second authorization from the proposed key is refused
+
+#### Scenario: A lost key is replaced during a suspension
+
+- **WHEN** the registry accepts a new main key while the wallet is suspended
+- **THEN** the new main key becomes current and the wallet stays suspended
+- **AND** the newly authorized copy key signs nothing until the owner restores the wallet
 
 ### Requirement: The agent ID is held as issued
 
@@ -136,7 +143,7 @@ The wallet SHALL store an agent ID exactly as its issuer signed it, and only whe
 
 ### Requirement: Suspension pauses the wallet
 
-When a lasting agent's ID is suspended, its owner SHALL suspend the wallet. A suspended wallet SHALL sign nothing and none of its grants SHALL be used. Lifting the suspension SHALL NOT bring back a grant or key that ended in the meantime.
+When a lasting agent's ID is suspended, its owner SHALL suspend the wallet. A suspended wallet SHALL sign nothing, except the one authorization that a proposed main key signs to replace a lost key. None of its grants SHALL be used. Lifting the suspension SHALL NOT bring back a grant or key that ended in the meantime.
 
 #### Scenario: A suspension is lifted
 

@@ -10,7 +10,7 @@ target_release: unallocated; no product version or release tag is reserved here.
 
 ## Why
 
-openAgent will give each agent one ID for its whole life. Its [ratified proposal](https://github.com/opensoft/openAgent-spec/blob/3de23127430a8abbc19c146b3735f18ca002e87b/openspec/changes/add-agent-id-registry/proposal.md) has the agent hold that ID and its key in openWallet. Three things are missing today:
+openAgent will give each agent one ID for its whole life. Its [ratified proposal](https://github.com/opensoft/openAgent-spec/blob/74f303d31c1ee3f560592baf210a704d3ec05adb/openspec/changes/add-agent-id-registry/proposal.md) has the agent hold that ID and its key in openWallet. Three things are missing today:
 
 - **A wallet that outlives a version.** The current [agent profile](../../specs/openxwallet-agent-profile/spec.md) treats a changed agent as a different agent. That is right for authority and wrong for a lasting identity.
 - **Keys for running copies.** An agent's main key must stay off the machine where the agent runs. The copy that runs needs a key of its own that soon expires.
@@ -40,8 +40,8 @@ None. The core wallet rules, the existing agent profile and the ratified proof k
 | Project | What it needs to do | Who decides |
 | --- | --- | --- |
 | openWallet | Everything above, including one new value in the closed list of holder classes | This proposal |
-| openAgent | Accept the first copy key with a request for an ID, tell the owner which number an agent received and when its ID is suspended, and give each service a name that an agent can match to its connection | openAgent's owners |
-| openMFA | Send the complete challenge to the wallet, and name the registry as the service during a test run | openMFA's owners |
+| openAgent ([agreed](https://github.com/opensoft/openAgent-spec/blob/74f303d31c1ee3f560592baf210a704d3ec05adb/openspec/changes/add-agent-id-registry/alignment.md)) | Accept the first copy key with a request for an ID, tell the owner which number an agent received and when its ID is suspended, and give each service a name that an agent can match to its connection | openAgent's owners |
+| openMFA (in its draft) | Send the complete challenge to the wallet, and name the registry as the service during a test run | openMFA's owners |
 | An agent's owner, such as a factory | Keep the main key, approve each use of it and sign copies out | Each owner |
 
 The shared blockchain log is a separate proposal. Letting a service check an ID without openAgent also comes later.
