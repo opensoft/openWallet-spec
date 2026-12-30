@@ -5,5 +5,6 @@ specs/???-mobile-*/**/*.md text eol=lf
 requirements/mobile-*.md text eol=lf
 requirements/mobile-delivery*/*.md text eol=lf
 requirements/mobile-delivery*/*.csv text eol=lf
+requirements/mobile-deferred-*.csv text eol=lf
 # A single space marks an empty context line in the preserved unified diff.
 requirements/mobile-delivery/tracked-review.diff text eol=lf whitespace=-blank-at-eol,-blank-at-eof

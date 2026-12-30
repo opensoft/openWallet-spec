@@ -167,3 +167,41 @@ Open [W07–W10 in the adoption record](../../../requirements/mobile-spec-adopti
 | [W08 Security policies](coverage.md#w08) · [W08-01…W08-12](specs/mobile-agent-protection/spec.md#requirement-w08-security-policies) | Preview and monitoring do not enforce rules. Activation binds a reviewed version to the consuming system’s current approval vocabulary. | Remove a term after preview and lose an activation reply. Verify rejection of stale approval and preservation of the previous policy. |
 | [W09 Credential rotation](coverage.md#w09) · [W09-01…W09-13](specs/mobile-agent-protection/spec.md#requirement-w09-credential-rotation) | Routine rotation separates replacement verification, cutover and old-key rejection. A routine retirement affects only that key. | Fail before cutover, then lose retirement confirmation after a switch. Check the active signer and targeted retry without a second switch. |
 | [W10 Compromised agent](coverage.md#w10) · [W10-01…W10-11](specs/mobile-agent-protection/spec.md#requirement-w10-compromised-agent) | Compromise contains the affected branch. Provider sessions, grant revocation and credential retirement need independent evidence before individual restoration. | Withhold a provider receipt, then restore one eligible agent. Verify the outstanding exposure and continued hold on descendants. |
+<!-- deferred-beta:start -->
+
+## Deferred Beta review
+
+**openWallet · Beta 12 · Design approved by Brett · Delivery deferred · 2026-12-29**
+
+**Keep replacement and retirement separate.** Show the result from each custodian independently. New-key success cannot establish old-key rejection or a linked vault credential change.
+
+On a routine rotation, show the intended purpose, replacement status and old-version status separately. In an incident, also show affected grants and provider confirmation. Keep containment active while any linked step remains unresolved.
+
+**Dependencies.** Use the named agent and current authority from 027. Require an independent openPass decision for a linked credential. Do not substitute 013 sign-in permission, an agent signing key or a passkey link for custody approval.
+
+**Before wider use.** Require independent verifier and retirement results for the exact versions and a scoped openPass receipt. A missing response leaves only the disputed effect open. Never repeat an already confirmed switch.
+
+[Review all 5 combinations](../../../specs/028-mobile-agent-protection/deferred-beta.md) · [Joint decisions](../../../requirements/mobile-deferred-beta.md#decisions) · [Source coverage](coverage.md)
+
+The examples refine existing scenarios. They leave the selected clients, acceptance counts and implementation tasks unchanged.
+
+<!-- deferred-beta:end -->
+<!-- deferred-future:start -->
+
+## Deferred Future review
+
+**openWallet · Future 12 · Design approved by Brett · Delivery deferred · 2026-12-29**
+
+**Risk, policy preview and credential safeguards.** Count each wallet once at its highest current risk and show incomplete evidence separately. Require an independent branch decision before containment.
+
+Compare population, conditions, exclusions and effects. Monitor first without creating work. Any enforcement review binds the exact version, population, current consumer terms, owner and time. Separate activation from each triggered result.
+
+**Dependencies.** Use the 027 branch and grant identities. Reuse W10.2 for a scoped response, W09.1 for projected rotation and W13.1 at 029 for projected reviews. Navigation never creates work or authority.
+
+**Before wider use.** An unavailable or unknown consumer binding blocks affected decisions. Keep prior enforcement intact after a rejected change. Do not restore descendants automatically, infer external sign-out or mark an old key retired from a successful replacement.
+
+[Review all 57 combinations](../../../specs/028-mobile-agent-protection/deferred-future.md) · [Joint decisions](../../../requirements/mobile-deferred-future.md#decisions) · [Source coverage](coverage.md)
+
+The examples refine existing scenarios. They leave the selected clients, acceptance counts and implementation tasks unchanged.
+
+<!-- deferred-future:end -->

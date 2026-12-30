@@ -31,6 +31,22 @@ wallet workflows and links to openPass. The [mobile adoption record](requirement
 identifies the approved requirements and acceptance scenarios. The [Speckit handoff](requirements/mobile-speckit-handoff.md)
 links each mobile change to its approved feature specification and planned checks.
 
+## Deferred mobile designs
+
+Of the 904 deferred combinations approved across both products, 232 belong
+to openWallet. These include [7 MVP](requirements/mobile-deferred-mvp.md),
+[59 Beta](requirements/mobile-deferred-beta.md) and
+[166 Future](requirements/mobile-deferred-future.md). Each combination pairs
+one scenario with one original preview. All remain outside the
+[approved delivery scope](requirements/mobile-delivery-scope.md).
+
+**Membership and sharing.** Check eligibility for each action separately.
+[W02.18](specs/026-mobile-wallet-workflows/deferred-beta.md#screen-w0218)
+ends dependent authority immediately on confirmed withdrawal, even if a transfer
+endpoint is unavailable. [W03.2](specs/026-mobile-wallet-workflows/deferred-beta.md#screen-w032)
+requires an eligible credential, current transfer policy, verified wallets
+and both parties’ consent. Personal sharing does not require company membership.
+
 ## Status: pre-carve
 
 Content arrives at the carve from

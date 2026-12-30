@@ -144,3 +144,41 @@ Open [W04–W06 in the adoption record](../../../requirements/mobile-spec-adopti
 | [W04 Agent registration](coverage.md#w04) · [W04-01…W04-14](specs/mobile-agent-management/spec.md#requirement-w04-agent-registration) | A verified workload and named owner establish an agent identity without granting use. Unverifiable composition blocks use. Confirmed drift revokes the entire derived chain. | Withhold a component and then change one. Verify the distinct reasons, descendant denials and requirement for fresh human issuance. |
 | [W05 Agent directory and groups](coverage.md#w05) · [W05-01…W05-12](specs/mobile-agent-management/spec.md#requirement-w05-agent-directory-and-groups) | Group organization and resumption cannot restore an invalid grant. Current limits and holds apply to each agent. | Overlap two groups, suspend one member and change its composition. Check the preview, effective limits and unchanged unrelated wallets. |
 | [W06 Subagent delegation](coverage.md#w06) · [W06-01…W06-12](specs/mobile-agent-management/spec.md#requirement-w06-subagent-delegation) | Each child needs a distinct eligible holder and an attenuated grant. Every ancestor limits use, expiry and further delegation. | Exhaust the final hop, change a parent and make a chain check unavailable. Compare the affected branch and the live remaining budget. |
+<!-- deferred-beta:start -->
+
+## Deferred Beta review
+
+**openWallet · Beta 11 · Design approved by Brett · Delivery deferred · 2026-12-29**
+
+**Review the agent, group and policy source.** Keep an agent’s directory labels separate from effective membership. A permission or directory entry in openWallet cannot approve an openPass sign-in.
+
+Use a fictional reporting agent in overlapping groups. Preview additions, removals and unchanged restrictions by agent. For a blocked export, return to the exact event after inspecting the governing rule. A sign-in request can carry only a scoped reference.
+
+**Dependencies.** Require 026 holder authority and a current agent declaration. Recheck the original composition before any handoff to 013. Access stays unavailable when composition is unknown. A confirmed change invalidates the affected chain.
+
+**Before wider use.** Require an authoritative roster version and current effective policy. Keep category labels independent of group membership and issuer grants. No live broker request, group change or payload disclosure is selected.
+
+[Review all 15 combinations](../../../specs/027-mobile-agent-management/deferred-beta.md) · [Joint decisions](../../../requirements/mobile-deferred-beta.md#decisions) · [Source coverage](coverage.md)
+
+The examples refine existing scenarios. They leave the selected clients, acceptance counts and implementation tasks unchanged.
+
+<!-- deferred-beta:end -->
+<!-- deferred-future:start -->
+
+## Deferred Future review
+
+**openWallet · Future 11 · Design approved by Brett · Delivery deferred · 2026-12-29**
+
+**Group restrictions and narrower child authority.** Separate roster edits, shared policy, targeted suspension and individual delegation. Show the source and resulting limits per agent. Suspending or resuming a group never issues grants.
+
+For a child, show the full ordered parent chain. Require the narrowest live actions, resources, purpose, audience, expiry and remaining shared uses at decision and use. A new hop spends depth. Default onward delegation to off.
+
+**Dependencies.** Use the 026 holder and identity checks. Keep a distinct child proof. Route pending and denied decisions to the existing 029 queue without carrying an approval. Group policy does not authorize an openPass login.
+
+**Before wider use.** On uncertain ancestry refuse use pending a live check. Confirmed drift or revocation invalidates derived authority. Reissue only for verified identities through a named human. Preserve other branches and never copy a session or key.
+
+[Review all 60 combinations](../../../specs/027-mobile-agent-management/deferred-future.md) · [Joint decisions](../../../requirements/mobile-deferred-future.md#decisions) · [Source coverage](coverage.md)
+
+The examples refine existing scenarios. They leave the selected clients, acceptance counts and implementation tasks unchanged.
+
+<!-- deferred-future:end -->

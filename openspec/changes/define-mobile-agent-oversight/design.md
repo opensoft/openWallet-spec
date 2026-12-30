@@ -169,3 +169,41 @@ Open [W11–W14 in the adoption record](../../../requirements/mobile-spec-adopti
 | [W12 Approval Center](coverage.md#w12) · [W12-01…W12-15](specs/mobile-agent-oversight/spec.md#requirement-w12-approval-center) | One current reviewer decides the exact request under the current policy. A wallet approval alone cannot admit a broker action. | Use two keys for one holder, change an approval term and revoke a parent before admission. Verify denial and both products’ receipts. |
 | [W13 Permission reviews](coverage.md#w13) · [W13-01…W13-11](specs/mobile-agent-oversight/spec.md#requirement-w13-permission-reviews) | Review scheduling and reviewer assignment are distinct from grant validity. An overdue review never renews a grant. | Reassign an open review, attempt the former reviewer’s decision and cross expiry. Check the original deadline and single current owner. |
 | [W14 Agent activity and audit](coverage.md#w14) · [W14-01…W14-10](specs/mobile-agent-oversight/spec.md#requirement-w14-agent-activity-and-audit) | Audit attributes activity to the acting key, holder and chain. Admission, completion and later containment remain independently visible. | Complete an admitted operation after a hold. Compare time, bounded output, later denial and missing provider confirmation without raw data. |
+<!-- deferred-beta:start -->
+
+## Deferred Beta review
+
+**openWallet · Beta 13 · Design approved by Brett · Delivery deferred · 2026-12-29**
+
+**Review requests without changing authority.** Make risk, reviewer authority and the independent broker result visible for one request at a time. Categories organize work and never grant access.
+
+For a high-risk sign-in, show the verified caller, risk reason, destination, allowed result and time left. Authenticate before opening a private alert. A separate login picker belongs to openPass. Keep an unverified or superseded decision unavailable.
+
+**Dependencies.** Require 026 holder evidence, 027 identity and permissions, and 028 current containment. Preserve W06-12 for child eligibility. W12.3 reuses W05.2 for directory review. W12.9 points forward to X02.3 and supplies no broker result.
+
+**Before wider use.** Require current binding, reviewer eligibility, independent holder count, full ancestor status and a use receipt. Category changes, child delegation, new enrollment and broker dispatch remain outside delivery.
+
+[Review all 25 combinations](../../../specs/029-mobile-agent-oversight/deferred-beta.md) · [Joint decisions](../../../requirements/mobile-deferred-beta.md#decisions) · [Source coverage](coverage.md)
+
+The examples refine existing scenarios. They leave the selected clients, acceptance counts and implementation tasks unchanged.
+
+<!-- deferred-beta:end -->
+<!-- deferred-future:start -->
+
+## Deferred Future review
+
+**openWallet · Future 13 · Design approved by Brett · Delivery deferred · 2026-12-29**
+
+**Independent decisions and accountable review.** Categories only arrange pending work. Review one request at a time. Count holders rather than devices. Reassignment changes who may decide, never the grant or its deadline.
+
+Separate a child request from stopping the parent. Return pending and denied assignments to their original rows. For review scheduling compare future dates with current grant expiry. Trace each run to safe evidence, including blocked and late results.
+
+**Dependencies.** Revalidate the 026 holder, 027 ancestry and 028 consumer vocabulary. W12.1, W12.14 and W13.1 receive scoped references only. The final 013 check requires a separate openPass decision for the same operation.
+
+**Before wider use.** Block a stale reviewer or unknown term. Two attempts for a final shared use require a single authoritative admission. An uncertain result remains unresolved until reconciled. No automatic replay, credential disclosure or expiry extension.
+
+[Review all 37 combinations](../../../specs/029-mobile-agent-oversight/deferred-future.md) · [Joint decisions](../../../requirements/mobile-deferred-future.md#decisions) · [Source coverage](coverage.md)
+
+The examples refine existing scenarios. They leave the selected clients, acceptance counts and implementation tasks unchanged.
+
+<!-- deferred-future:end -->
