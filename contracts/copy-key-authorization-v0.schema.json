@@ -1,7 +1,6 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "$id": "urn:openwallet:copy-key-authorization:v0",
-  "$comment": "Draft for review. Not ratified.",
   "title": "A main key's permission for one short-lived copy key",
   "type": "object",
   "additionalProperties": false,

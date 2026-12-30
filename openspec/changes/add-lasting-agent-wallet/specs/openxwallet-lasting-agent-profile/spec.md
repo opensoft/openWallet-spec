@@ -48,7 +48,7 @@ Each lasting agent's wallet SHALL have exactly one current main key. The main ke
 
 ### Requirement: Short-lived copy keys
 
-Each running copy SHALL use its own copy key, created where it will be used. The main key SHALL sign an authorization that names the wallet, the copy key, a sign-out number, a start, an end and the key's custody model. Each sign-out number SHALL be higher than every earlier one for that wallet. A copy key SHALL NOT be used before its start, after its end or after it is retired. Ended copy keys SHALL stay listed.
+Each running copy SHALL use its own copy key, created where it will be used. The main key SHALL sign an authorization that names the wallet, the copy key, a sign-out number, a start, an end and the key's custody model. An ordinary authorization SHALL state that it replaces no main key. Each sign-out number SHALL be higher than every earlier one for that wallet. A copy key SHALL NOT be used before its start, after its end or after it is retired. Ended copy keys SHALL stay listed.
 
 #### Scenario: A copy key expires
 
@@ -107,7 +107,7 @@ Each verified version SHALL have a record that names every declared part of the 
 
 ### Requirement: Main key replacement
 
-A main key SHALL be replaced only with the owner's approval and the registry's acceptance of the new key. The wallet, its number and its history SHALL continue. The earlier main key SHALL stop working and stay listed. Every copy key it authorized SHALL end at the same moment. To prove itself, a proposed main key SHALL sign one copy key authorization for that replacement, even while the wallet is suspended. The authorization SHALL have no effect until the registry accepts the new main key.
+A main key SHALL be replaced only with the owner's approval and the registry's acceptance of the new key. The wallet, its number and its history SHALL continue. The earlier main key SHALL stop working and stay listed. Every copy key it authorized SHALL end at the same moment. To prove itself, a proposed main key SHALL sign one copy key authorization for that replacement, even while the wallet is suspended. That authorization SHALL name the main key it replaces, and SHALL NOT be accepted as an ordinary sign-out. It SHALL have no effect until the registry accepts the new main key.
 
 #### Scenario: A main key may be stolen
 

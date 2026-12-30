@@ -1,4 +1,4 @@
-"""Structural checks for the draft copy key authorization. Signatures are verified in the code leg."""
+"""Structural checks for the copy key authorization. Signatures are verified in the code leg."""
 import json
 from pathlib import Path
 
