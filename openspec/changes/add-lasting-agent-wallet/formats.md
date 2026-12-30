@@ -1,6 +1,6 @@
-# Draft record format
+# Record format
 
-**Draft for review. This format is not ratified.** It covers the [copy key authorization](../../../contracts/copy-key-authorization-v0.schema.json), the only new record that openWallet signs. openAgent's formats page lists all eight records that the three projects exchange and the rules they share. [Requirements](specs/openxwallet-lasting-agent-profile/spec.md) · [Design](design.md)
+**Ratified on 2026-12-29 for implementation and isolated testing only.** The [decision record](review/ratification-formats-2026-12-29.md) names the exact file. It covers the [copy key authorization](../../../contracts/copy-key-authorization-v0.schema.json), the only new record that openWallet signs. openAgent's formats page lists all eight records that the three projects exchange and the rules they share. [Requirements](specs/openxwallet-lasting-agent-profile/spec.md) · [Design](design.md)
 
 ## What it says
 
@@ -31,7 +31,7 @@ The proof's bytes do not change. Its `binding_ref` is the digest of this record,
 
 ## Agreed choice
 
-The project owner agreed to this choice on 2026-12-29. Agreeing to a choice does not ratify a format.
+The project owner agreed to this choice on 2026-12-29.
 
 **A replacement names the key it replaces.** Without that field, an ordinary sign-out signed by a proposed key would look the same as a replacement.
 
