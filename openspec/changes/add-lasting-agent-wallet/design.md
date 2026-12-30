@@ -72,7 +72,7 @@ flowchart LR
 
 ### 3. Let only the newest copy use grants
 
-A copy key's authorization names the wallet, the key, the sign-out number, the start, the end and how the key is held. The main key signs it.
+A copy key's authorization names the wallet, the key, the sign-out number, the start, the end and how the key is held. When a new main key proves itself, it also names the main key it replaces. The main key signs it.
 
 | Situation | Answer a check | Use a grant |
 | --- | --- | --- |
