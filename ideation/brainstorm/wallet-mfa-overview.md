@@ -37,5 +37,5 @@ Use credential references and protected custody. Select broker support, canonica
 ## Cross-system navigation
 
 - [Shared architecture](https://github.com/opensoft/openxFactory/blob/main/ideation/brainstorm/wallet-mfa-overview.md)
-- [openMFA service](https://github.com/opensoft/openMFA-spec/blob/docs/wallet-mfa-design/ideation/brainstorm/wallet-mfa-overview.md)
+- [openMFA service](https://github.com/opensoft/openMFA-spec/blob/main/ideation/brainstorm/wallet-mfa-overview.md)
 - [codeXfactory pilot](https://github.com/codeXfactory/codexFactory/blob/main/ideation/brainstorm/wallet-mfa-overview.md)
